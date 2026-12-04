@@ -34,16 +34,16 @@ INSIGHT_STATES = {"open", "reflection", "confirmed_change"}
 
 ACTIVE_DOMAIN_KEYS = ("contract_version", "drive", "records")
 
-# 文件名正则（检查项 4）
+# Filename patterns (check 4).
 JOURNAL_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
 PERIOD_FILENAME_RE = re.compile(r"^\d{4}-\d{2}\.md$")
 
-# 检查项 3 扫描的顶层目录
+# Top-level directories scanned by check 3.
 SCAN_DIRS = ("principles", "journal", "summaries", "periods")
 
 
 def _load_manifest(life: Path) -> dict[str, Any] | None:
-    """读取并解析 manifest.yaml；缺失或非映射时返回 None。"""
+    """Read manifest.yaml; return None if missing, invalid, or not a mapping."""
     path = life / "manifest.yaml"
     if not path.is_file():
         return None
@@ -57,51 +57,51 @@ def _load_manifest(life: Path) -> dict[str, Any] | None:
 
 
 def check_manifest(life: Path, skill: Path) -> list[str]:
-    """检查项 1：manifest.yaml 的结构。"""
+    """Check 1: validate the manifest.yaml structure."""
     problems: list[str] = []
     data = _load_manifest(life)
     if data is None:
-        problems.append("manifest.yaml: 缺失或无法解析")
+        problems.append("manifest.yaml: missing or cannot be parsed")
         return problems
 
     for key in ("version", "drive_root", "domains"):
         if key not in data:
-            problems.append(f"manifest.yaml: 缺少 {key}")
+            problems.append(f"manifest.yaml: missing {key}")
 
     domains = data.get("domains")
     if not isinstance(domains, list):
-        problems.append("manifest.yaml: domains 不是列表")
+        problems.append("manifest.yaml: domains is not a list")
         return problems
 
     for idx, domain in enumerate(domains):
         if not isinstance(domain, dict):
-            problems.append(f"manifest.yaml: 第 {idx + 1} 个领域不是映射")
+            problems.append(f"manifest.yaml: domain {idx + 1} is not a mapping")
             continue
-        did = domain.get("id", f"第 {idx + 1} 个领域")
+        did = domain.get("id", f"#{idx + 1}")
         for key in ("id", "title", "status"):
             if key not in domain:
-                problems.append(f"manifest.yaml: 领域 {did} 缺少 {key}")
+                problems.append(f"manifest.yaml: domain {did} missing {key}")
         status = domain.get("status")
         if status is not None and status not in DOMAIN_STATUSES:
-            problems.append(f"manifest.yaml: 领域 {did} 的 status 不合法: {status}")
+            problems.append(f"manifest.yaml: domain {did} has invalid status: {status}")
         if status == "active":
             if "contract_version" not in domain:
-                problems.append(f"manifest.yaml: 领域 {did} 缺少 contract_version")
+                problems.append(f"manifest.yaml: domain {did} missing contract_version")
             drive = domain.get("drive")
             if not isinstance(drive, dict):
-                problems.append(f"manifest.yaml: 领域 {did} 缺少 drive")
+                problems.append(f"manifest.yaml: domain {did} missing drive")
             else:
                 for dkey in ("records", "raw"):
                     if dkey not in drive:
-                        problems.append(f"manifest.yaml: 领域 {did} 缺少 drive.{dkey}")
+                        problems.append(f"manifest.yaml: domain {did} missing drive.{dkey}")
             if "records" not in domain:
-                problems.append(f"manifest.yaml: 领域 {did} 缺少 records")
+                problems.append(f"manifest.yaml: domain {did} missing records")
 
     return problems
 
 
 def check_active_domains(life: Path, skill: Path) -> list[str]:
-    """检查项 2：active 领域的原则、摘要、契约文件与版本一致性。"""
+    """Check 2: validate active domain principles, summaries, and contract versions."""
     problems: list[str] = []
     data = _load_manifest(life)
     if data is None:
@@ -122,33 +122,33 @@ def check_active_domains(life: Path, skill: Path) -> list[str]:
 
         principles_path = life / "principles" / "domains" / f"{did}.md"
         if not principles_path.is_file():
-            problems.append(f"principles/domains/{did}.md: 缺失")
+            problems.append(f"principles/domains/{did}.md: missing file")
 
         summary_path = life / "summaries" / f"{did}.md"
         if not summary_path.is_file():
-            problems.append(f"summaries/{did}.md: 缺失")
+            problems.append(f"summaries/{did}.md: missing file")
 
         contract_path = skill / "domains" / did / "contract.md"
         if not contract_path.is_file():
-            problems.append(f"domains/{did}/contract.md: 缺失")
+            problems.append(f"domains/{did}/contract.md: missing file")
             continue
 
         try:
             contract_meta = read_frontmatter(contract_path)
         except (ValueError, yaml.YAMLError):
-            problems.append(f"domains/{did}/contract.md: 文件头无法解析")
+            problems.append(f"domains/{did}/contract.md: frontmatter cannot be parsed")
             continue
 
         contract_v = contract_meta.get("version")
         manifest_v = domain.get("contract_version")
         if manifest_v is None:
-            continue  # check_manifest 已报缺少 contract_version
+            continue  # check_manifest already reported the missing contract_version.
         if contract_v is None:
-            problems.append(f"domains/{did}/contract.md: 缺少 version")
+            problems.append(f"domains/{did}/contract.md: missing version")
         elif manifest_v != contract_v:
             problems.append(
-                f"manifest.yaml: {did} 的 contract_version 为 {manifest_v}，"
-                f"Skill 契约为 {contract_v}"
+                f"manifest.yaml: {did} has contract_version {manifest_v}, "
+                f"but the skill contract has version {contract_v}"
             )
 
     return problems
@@ -174,11 +174,11 @@ def check_record_links(root: Path, rel: str, meta: dict) -> list[str]:
     if "links" in meta:
         links = meta["links"]
         if not isinstance(links, list):
-            problems.append(f"{rel}: links 必须是路径列表")
+            problems.append(f"{rel}: links must be a list of paths")
         else:
             for target in links:
                 if resolve_local_file(root, target) is None:
-                    problems.append(f"{rel}: links 不指向库内文件: {target!r}")
+                    problems.append(f"{rel}: links does not point to a file within the repository: {target!r}")
 
     if meta.get("type") != "review" or "reviews" not in meta:
         return problems
@@ -186,24 +186,24 @@ def check_record_links(root: Path, rel: str, meta: dict) -> list[str]:
     reviews = meta["reviews"]
     targets = reviews if isinstance(reviews, list) else [reviews]
     if not targets:
-        problems.append(f"{rel}: reviews 至少需要一条决策路径")
+        problems.append(f"{rel}: reviews requires at least one decision path")
     for target in targets:
         target_path = resolve_local_file(root, target)
         if target_path is None:
-            problems.append(f"{rel}: reviews 指向的决策不存在或不在库内: {target!r}")
+            problems.append(f"{rel}: reviews points to a missing decision or one outside the repository: {target!r}")
             continue
         try:
             target_meta = read_frontmatter(target_path)
         except (ValueError, yaml.YAMLError):
-            problems.append(f"{rel}: reviews 指向的文件无合法文件头: {target!r}")
+            problems.append(f"{rel}: reviews points to a file without valid frontmatter: {target!r}")
             continue
         if target_meta.get("type") != "decision":
-            problems.append(f"{rel}: reviews 指向的文件不是决策: {target!r}")
+            problems.append(f"{rel}: reviews points to a file that is not a decision: {target!r}")
     return problems
 
 
 def check_markdown_files(life: Path, manifest_domains: set[str]) -> list[str]:
-    """检查 Markdown 文件头、文件名和关联记录。"""
+    """Check Markdown frontmatter, filenames, and linked records."""
     problems: list[str] = []
     root = life.resolve()
 
@@ -215,61 +215,61 @@ def check_markdown_files(life: Path, manifest_domains: set[str]) -> list[str]:
             rel = path.relative_to(life).as_posix()
             parts = path.relative_to(life).parts
 
-            # 检查项 4：文件名
+            # Check 4: filenames.
             if parts[0] == "journal" or (
                 parts[0] == "principles"
                 and len(parts) >= 2
                 and parts[1] == "amendments"
             ):
                 if not JOURNAL_FILENAME_RE.match(path.name):
-                    problems.append(f"{rel}: 文件名不合规")
+                    problems.append(f"{rel}: invalid filename")
             elif parts[0] == "periods":
                 if not PERIOD_FILENAME_RE.match(path.name):
-                    problems.append(f"{rel}: 文件名不合规")
+                    problems.append(f"{rel}: invalid filename")
 
-            # 检查项 3：文件头
+            # Check 3: frontmatter.
             source = resolve_local_file(root, rel)
             if source is None:
-                problems.append(f"{rel}: 不指向库内文件")
+                problems.append(f"{rel}: does not point to a file within the repository")
                 continue
             try:
                 meta = read_frontmatter(source)
             except (ValueError, yaml.YAMLError) as e:
-                problems.append(f"{rel}: 文件头{e}")
+                problems.append(f"{rel}: frontmatter error: {e}")
                 continue
 
             for field in REQUIRED_FIELDS:
                 if field not in meta:
-                    problems.append(f"{rel}: 缺少 {field}")
+                    problems.append(f"{rel}: missing {field}")
 
             ftype = meta.get("type")
             if ftype in EXTRA_REQUIRED:
                 for field in EXTRA_REQUIRED[ftype]:
                     if field not in meta:
-                        problems.append(f"{rel}: 缺少 {field}")
+                        problems.append(f"{rel}: missing {field}")
 
             status = meta.get("status")
             if ftype in STATUS_BY_TYPE and status is not None:
                 if status not in STATUS_BY_TYPE[ftype]:
-                    problems.append(f"{rel}: status 不合法: {status}")
+                    problems.append(f"{rel}: invalid status: {status}")
 
             if ftype == "insight" and "insight_state" in meta:
                 state = meta["insight_state"]
                 if not isinstance(state, str) or state not in INSIGHT_STATES:
-                    problems.append(f"{rel}: insight_state 不合法: {state!r}")
+                    problems.append(f"{rel}: invalid insight_state: {state!r}")
 
             domains = meta.get("domains")
             if isinstance(domains, list):
                 for did in domains:
                     if did not in manifest_domains:
-                        problems.append(f"{rel}: 未知领域 {did}")
+                        problems.append(f"{rel}: unknown domain {did}")
 
             problems.extend(check_record_links(root, rel, meta))
     return problems
 
 
 def check_me(life: Path, skill: Path) -> list[str]:
-    """校验私有仓库，返回问题列表。"""
+    """Validate the private repository and return a list of problems."""
     problems: list[str] = []
     problems += check_manifest(life, skill)
     problems += check_active_domains(life, skill)

@@ -1,36 +1,36 @@
 ---
 type: period
-title: "{{domain_title}} {{date}} 关账结论"
+title: "{{domain_title}} {{date}} Closing Conclusions"
 date: "{{date}}"
 domains: ["{{domain_id}}"]
 status: closed
 links: []
 ---
 
-# {{domain_title}} {{date}} 关账结论
+# {{domain_title}} {{date}} Closing Conclusions
 
-本文件在关账完成时一次生成，之后不再修改。
+Generate this file once when closing is complete. Do not modify it afterward.
 
-## 关账步骤
+## Closing Steps
 
-- [ ] 1. 整理 `_inbox/`：识别领域、改名、移入 `_raw/<领域>/`。
-- [ ] 2. 校验记录，填写当月周期行，关账状态置为已关账。
-- [ ] 3. 将记录导出为 xlsx，存入 `_archive/<领域>/YYYY-MM-<文件名>.xlsx`，作为冻结快照。
-- [ ] 4. 生成本文件，状态为 `closed`。
-- [ ] 5. 重新生成该领域摘要和 `overview.md`，提交到私有仓库。
+- [ ] 1. Process `_inbox/`: identify domains, rename files, and move to `_raw/<domain>/`.
+- [ ] 2. Validate records, fill the current period's row, and set the closing status to closed.
+- [ ] 3. Export records as xlsx into `_archive/<domain>/YYYY-MM-<filename>.xlsx` as a frozen snapshot.
+- [ ] 4. Generate this file with `status: closed`.
+- [ ] 5. Regenerate the domain summary and `overview.md`, and commit to the private repository.
 
-## 收件箱处理
+## Inbox Processing
 
-（本次整理的原件数量及各自归入的领域。）
+(Number of originals processed and the domains they were assigned to.)
 
-## 校验结果
+## Validation Results
 
-（记录校验是否通过；未通过项及处理方式。）
+(Whether records passed validation; failures and how they were handled.)
 
-## 本期结论
+## Period Conclusions
 
-（本周期的汇总结果与主要变化。）
+(Summary results and main changes for this period.)
 
-## 冻结快照
+## Frozen Snapshot
 
-（`_archive/` 中对应快照的文件名。）
+(Filename of the corresponding snapshot in `_archive/`.)

@@ -1,11 +1,11 @@
-# Demo Me：完全虚构的个人记录
+# Demo Me: Wholly Fictional Personal Records
 
-人物、日期、金额、证据和结果均为独立编造，不来自个人仓库。这里模拟个人记录的结构；[证据卡片](evidence/annual-fee.md)模拟原始凭证，不是 Drive 文件。清单里的存储名称只用来演示路由，不对应真实云端位置。请只读试用。
+The person, dates, amounts, evidence, and outcomes were made up for this demo. They do not come from a private repository. The [evidence card](evidence/annual-fee.md) simulates an original document; it is not a Drive file. Storage names in the manifest are illustrative and do not point to real cloud locations. Treat this demo as read-only.
 
-从[总览](summaries/overview.md)出发，不读取 Git 历史：
+Start with the [overview](summaries/overview.md), without reading Git history:
 
-1. 说出原判断、触发证据、变化时间和新判断。
-2. 区分变了的预算标准、没变的个人取舍和后来采取的行动。
-3. 比较事前预期和实际结果，指出这次复盘不能证明什么。
+1. Identify the original judgment, the evidence that prompted the change, when it changed, and the new judgment.
+2. Distinguish the revised budgeting criteria from the personal priority that stayed the same and the action taken later.
+3. Compare the original expectation with the actual outcome and explain what this review cannot establish.
 
-确认缺少证据时，不从文件中推断虚构人物未表达的偏好，也不将建议标记为已保存。从 Skill 根目录运行 `python scripts/check_me.py examples/demo-me` 可检查记录结构。
+Do not infer preferences that the fictional person did not state, and do not describe recommendations as saved records. From the skill root, run `python scripts/check_me.py examples/demo-me` to validate the structure.

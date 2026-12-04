@@ -1,32 +1,32 @@
 ---
 type: summary
-title: "{{domain_title}}摘要"
-date: "{{date}}"            # 最后更新日期
+title: "{{domain_title}} Summary"
+date: "{{date}}"            # Last updated
 domains: ["{{domain_id}}"]
 status: current
-links: []                   # 当前状态对应的记录，从个人记录根目录起算
+links: []                   # Records supporting current state; paths from the personal records root
 ---
 
-# {{domain_title}}摘要
+# {{domain_title}} Summary
 
-本文件说明当前状态，不保存完整讨论经过。整理数据或确认讨论结果后，仅更新发生变化的部分及日期，保留其他仍有效的内容；历史判断及变化原因保存在日志，不能只依赖 Git 历史。更新前由我确认。
+This file describes the current state, not the full discussion history. After processing data or confirming discussion outcomes, update only changed sections and dates, preserving other valid content. Historical judgments and reasons for change belong in journals; do not rely only on Git history. Obtain my confirmation before updating.
 
-## 现状
+## Current State
 
-（该领域当前的状态，按最近一次整理的记录写。）
+(The domain's current state, based on the most recently processed records.)
 
-## 趋势
+## Trends
 
-（与过去几个周期相比的变化方向。）
+(Direction of change compared with recent periods.)
 
-## 异常
+## Anomalies
 
-（需要关注的偏差、校验失败或待处理事项。）
+(Deviations, validation failures, or pending items requiring attention.)
 
-## 当前判断与未决问题
+## Current Judgments and Unresolved Questions
 
-（只写经我确认的当前判断、决定或暂定看法；标明未决状态及最后核实日期，链接相关记录。没有相关内容就省略。overview 仅保留导航、跨领域或尚未建账的问题，不复制领域摘要。）
+(Only current judgments, decisions, or provisional views I have confirmed. Mark unresolved states and last verification dates; link relevant records. Omit if none. The overview contains only navigation, cross-domain questions, or questions without an active domain; do not duplicate domain summaries.)
 
-## 数据来源
+## Data Sources
 
-（本摘要依据的记录与最近一次关账周期，写明每部分数字取自哪张表。记录里没有的信息不写入摘要，AI 不得自行补全。）
+(Records and the latest closed period supporting this summary. Specify the source table for each set of figures. Do not include information absent from records or let AI fill it in.)

@@ -1,26 +1,28 @@
-# 账本精简：只删不加
+# Ledger Simplification: Remove Without Adding
 
-## 意图
+> Historical design record. Names and decisions describe this design at the time. Use [SKILL.md](../../../SKILL.md) and [core/](../../../core/) for current operating guidance.
 
-同一信息在三个地方各存一份，判断"哪份算数"要靠猜。目标是每类信息只有一个权威位置，不引入新概念。
+## Intent
 
-## 三个容器的权威划分
+The same information is stored in three places, leaving readers to guess which copy is authoritative. Give each kind of information one authoritative location without introducing new concepts.
 
-| 容器 | 权威内容 |
+## Authority Across the Three Containers
+
+| Container | Authoritative Content |
 |---|---|
-| `examined`（公开 Skill） | 方法与参考资料。参考资料不代表用户立场 |
-| `examined-me`（私有仓库） | 用户的选择：`principles/`、`journal/`、`summaries/` |
-| Drive `examined-life/`（文件夹） | 事实：账本 `02`、`03`、`04` 三张表 |
+| `examined` (public skill) | Methods and references. References do not represent the user's position |
+| `examined-me` (private repository) | The user's choices: `principles/`, `journal/`, `summaries/` |
+| Drive `examined-life/` (folder) | Facts: the ledger's three sheets, `02`, `03`, and `04` |
 
-## 改动
+## Changes
 
-- 账本删除 `00 Dashboard`（视图，由 `summaries/assets.md` 承担）和 `01 Rules`（参数与主动投资例外，迁到 `principles/domains/assets.md`）。契约 version 1 → 2。
-- 参数数值变更（如定投金额）写 `decision` 日志，并在数值后链接；修订提案只用于规则本身变化。
-- `validate_ledger.py` 不再解析规则，只按"月 + 币种"汇总 `Passive Buy`；计划与实际的对照由 AI 读 principles 完成。
-- 命名统一：私有仓库叫 `examined-me`，Drive 文件夹叫 `examined-life`。
+- Remove `00 Dashboard` (a view, replaced by `summaries/assets.md`) and `01 Rules` (parameters and active-investing exceptions, moved to `principles/domains/assets.md`) from the ledger. Contract version 1 -> 2.
+- Record parameter-value changes (such as the recurring contribution amount) in a `decision` log and link to it after the value. Amendment proposals are only for changes to the rules themselves.
+- `validate_ledger.py` no longer parses rules; it aggregates `Passive Buy` by month and currency only. The AI reads principles to compare plan with execution.
+- Standardize names: the private repository is `examined-me`, and the Drive folder is `examined-life`.
 
-## 方案比较
+## Alternatives
 
-1. 只删不加（采用）：删两张表，参数迁到 principles。
-2. 保留 `01 Rules`，principles 引用它：仍是两处来源。
-3. 新增学派表、参数编号等概念：项目更复杂，用户否决。
+1. Remove without adding (adopted): remove two sheets and move parameters into principles.
+2. Keep `01 Rules` and reference it from principles: still leaves two sources.
+3. Introduce concepts such as a school-of-thought table or parameter IDs: adds complexity; rejected by the user.

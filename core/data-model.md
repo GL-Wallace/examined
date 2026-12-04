@@ -1,88 +1,91 @@
 ---
-title: 数据模型与 Drive 布局
+title: Data Model and Drive Layout
 ---
 
-# 数据模型与 Drive 布局
+# Data Model and Drive Layout
 
-## Drive 文件夹：`examined-life/`
+## Drive Folder: `examined-life/`
 
 ```text
 examined-life/
-  _inbox/                      暂存区：还没处理的原件，保留原文件名
-  _raw/                        原件归档，只读；体积大，可设为仅在线存储
+  _inbox/                      Staging: unprocessed originals, original filenames retained
+  _raw/                        Read-only originals archive; large files may be online-only
     assets/
       2026-10-31-cmb-statement.pdf
-  _archive/                    关账后冻结的快照，只读
+  _archive/                    Read-only snapshots frozen after closing
     assets/2026-10-assets-ledger.xlsx
-  assets/                      该领域的记录
-    assets-ledger              Google Sheets：finance-os 三张表（02 资产快照、03 月度历史、04 投资流水）
-  health/                      预留
-  career/                      预留
+  assets/                      Domain records
+    assets-ledger              Google Sheets: three finance-os sheets
+                               (02 Balance Sheet, 03 Monthly History, 04 Investment Flow)
+  health/                      Reserved
+  career/                      Reserved
 ```
 
-规则：
+Rules:
 
-- 第一层平铺。带 `_` 前缀的是系统文件夹，其余是领域文件夹，名称等于领域 id。领域变大时在自己内部细分，不改动第一层。
-- 原件命名统一为 `YYYY-MM-DD-描述.扩展名`，描述部分用英文小写和连字符。原件只新增，不改名，不覆盖。
-- 记录的格式按数据本身来定：结构固定、反复出现、需要计算的，用 Google Sheets；叙述性、结构不固定的，用 Drive 里的 `.md` 普通文件。外部来的东西保留原格式，放在 `_raw/`。
+- Keep the top level flat. Names prefixed with `_` are system folders; other folders use domain IDs. Subdivide growing domains internally without changing the top level.
+- Name originals `YYYY-MM-DD-description.extension`, with lowercase English words and hyphens in the description. Add originals without renaming or overwriting archived originals.
+- Choose formats based on the data: Google Sheets for fixed, repeated structures requiring calculations; ordinary `.md` files in Drive for narrative or variable structures. Keep external material in its original format under `_raw/`.
 
-## 存储边界
+## Storage Boundaries
 
-公开 Skill 仓库只存通用方法、模板、校验工具和独立生成的合成示例。个人摘要、已确认原则、日志及非公开的来源引用保存在独立的个人记录目录，默认本地使用。私有 Drive 保存原件和域契约约定的记录或归档，权限与个人仓库分别管理；不得把共享链接、原件或个人摘要搬入公开仓库。
+The public Skill repository contains only general methods, templates, validation tools, and independently generated synthetic examples. Personal summaries, confirmed principles, journals, and nonpublic source references belong in a separate personal records directory, used locally by default. Private Drive holds originals and domain-contract records or archives, with permissions managed separately from the personal repository. Never move shared links, originals, or personal summaries into the public repository.
 
-## 三层数据
+Personal records and source evidence may be English, Chinese, or mixed. Preserve source wording and the user's language preference. Public English guidance does not require migration or automatic translation of existing personal material.
 
-| 层 | 位置 | 内容 | 谁来写 | 修改规则 |
+## Three Data Layers
+
+| Layer | Location | Content | Author | Change rules |
 |---|---|---|---|---|
-| 原件 | Drive `_raw/` | 证据：对账单、导出包、报告 | 外部产生 | 永不修改 |
-| 记录 | Drive `<领域>/` | 事实：结构化的条目 | 我，或 AI 辅助 | 只追加；错了追加更正 |
-| 摘要 | 私有仓库 `summaries/` | 状态：现状、趋势、异常及当前讨论结论 | AI 整理，我确认 | 按来源更新，保留仍有效内容；认知变化留在日志 |
+| Originals | Drive `_raw/` | Evidence: statements, exports, reports | External sources | Never modify |
+| Records | Drive `<domain>/` | Facts: structured entries | Me, with optional AI assistance | Append-only; append corrections for errors |
+| Summaries | Private repository `summaries/` | State, trends, anomalies, and current discussion conclusions | AI prepares; I confirm | Update from sources, retaining valid content; changes in understanding stay in journals |
 
-AI 回答问题时按 摘要 → 记录 → 原件 的顺序往下读，只有必要且已授权时才打开原件。每条记录都要能追溯来源：填 `_raw/` 中的文件名、可在私有存储中查找的引用，或填"手动"。摘要里的数字和标识只能取自记录，记录里没有的信息不写入摘要，AI 不得自行补全。公开演示不读取 Drive，用独立编造的文本表示证据。来源字段由领域契约规定。
+Read summaries -> records -> originals when answering questions. Open originals only when necessary and authorized. Every record must be traceable: use a filename in `_raw/`, a reference retrievable in private storage, or "manual". Summary figures and identifiers must come from records; do not add information absent from those records or let AI fill it in. Public demos do not read Drive; they use independently invented text as evidence. Domain contracts define source fields.
 
-## 数据形态
+## Data Shapes
 
-每张表在契约中声明自己的形态。形态决定了这张表怎么修改、怎么校验：
+Each table declares its shape in its contract. The shape governs updates and validation:
 
-| 形态 | 含义 | 资产领域中的例子 | 修改规则 |
+| Shape | Meaning | Asset-domain example | Change rules |
 |---|---|---|---|
-| 规则 `rule` | 计划和策略 | 私有仓库 `principles/` | 可以修改，变更记入日志 |
-| 快照 `snapshot` | 某一时点的状态 | `02 Balance Sheet` | 当前值可更新；时点状态靠月度关账冻结到 `_archive/` |
-| 事件 `event` | 发生过的一件事 | `04 Investment Flow` | 只追加，错了追加更正行 |
-| 周期 `period` | 一个周期的汇总与关账 | `03 Monthly History` | 关账后该行冻结 |
-| 视图 `view` | 由其他表计算得出 | 私有仓库 `summaries/` | 只读，可重建 |
+| Rule `rule` | Plans and strategies | Private repository `principles/` | Editable; log changes |
+| Snapshot `snapshot` | State at a point in time | `02 Balance Sheet` | Current values may change; monthly closing freezes point-in-time state into `_archive/` |
+| Event `event` | Something that happened | `04 Investment Flow` | Append-only; append correction rows |
+| Period `period` | A period's summary and closing | `03 Monthly History` | Freeze the row after closing |
+| View `view` | Calculated from other tables | Private repository `summaries/` | Read-only; rebuildable |
 
-预留给后续领域的形态：时序 `series`（如 Apple Watch）、文档 `document`（如体检报告）。
+Reserved for future domains: time series `series` (such as Apple Watch data) and document `document` (such as medical examination reports).
 
-## 更正规则
+## Corrections
 
-事件类记录永远不改。发现错误时，追加一行更正记录，写明被更正的行、新的值、原因和日期；更正信息写在哪一列由领域契约规定。计划与事实分开记录，两者的偏差只报告，不回填。
+Never edit event records. When an error is found, append a correction row identifying the original row, replacement value, reason, and date. Domain contracts specify which columns hold corrections. Keep plans separate from facts; report deviations without backfilling them.
 
-## 月度关账
+## Monthly Closing
 
-关账是周期形态的落点，按以下顺序进行：
+Closing completes a period in this order:
 
-1. 整理 `_inbox/`（见下文"数据流"）。
-2. 校验记录，填写 `03 Monthly History` 当月行，`CLOSE STATUS` 置为已关账。
-3. 将账本导出为 xlsx，存入 `_archive/<领域>/YYYY-MM-<文件名>.xlsx`，作为冻结快照。
-4. 生成 `periods/<领域>/YYYY-MM.md`，状态为 `closed`。
-5. 重新生成该领域摘要和 `overview.md`，提交到私有仓库。
+1. Process `_inbox/` (see "Data Flow" below).
+2. Validate records, fill the current month's `03 Monthly History` row, and set `CLOSE STATUS` to `Closed`.
+3. Export the ledger as xlsx into `_archive/<domain>/YYYY-MM-<filename>.xlsx` as a frozen snapshot.
+4. Generate `periods/<domain>/YYYY-MM.md` with `status: closed`.
+5. Regenerate the domain summary and `overview.md`, and commit to the private repository.
 
-关账结论的模板见 [period.md](../templates/period.md)，摘要的模板见 [summary.md](../templates/summary.md)。
+Use [period.md](../templates/period.md) for closing conclusions and [summary.md](../templates/summary.md) for summaries.
 
-## 粒度
+## Granularity
 
-每个领域在自己的契约中决定记录要提取到多细。原件永久保留，所以记录可以先粗后细，以后需要时再从原件重新提取。
+Each domain contract determines extraction granularity. Originals are retained permanently, so records can start coarse and be re-extracted in finer detail later.
 
-## 数据流
+## Data Flow
 
 ```text
-产生 → _inbox/ → 整理：识别领域、改名、移入 _raw/<领域>/
-     → 提取到 records，填写来源 → 校验
-     → AI 生成摘要，提交到私有仓库
-     → 决策会话 → 日志 → 到期复盘 → 提炼原则
+Creation -> _inbox/ -> Process: identify domain, rename, move to _raw/<domain>/
+         -> Extract records with sources -> Validate
+         -> AI generates summaries; commit to private repository
+         -> Decision session -> Journal -> Review when due -> Derive principles
 ```
 
-整理（从 `_inbox` 到生成摘要）绑定在每月关账时进行。数据少时，也可以随时手动触发。`_inbox` 里还留着文件，就表示还有待处理的内容；AI 在整理开始时先报告收件箱里的文件数和各自所属的领域。
+Processing, from `_inbox` through summary generation, happens during monthly closing. With little data, it can also be triggered manually at any time. Files remaining in `_inbox` mean work remains. At the start of processing, AI reports the file count and each file's domain.
 
-决策会话与日志见 [决策流程与日志](decision-flow.md)。
+See [decision flow and journals](decision-flow.md) for decision sessions and journals.

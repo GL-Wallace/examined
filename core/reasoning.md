@@ -1,23 +1,24 @@
 ---
-title: 证据、价值与个人上下文
+title: Evidence, Values, and Personal Context
 ---
 
-# 证据、价值与个人上下文
+# Evidence, Values, and Personal Context
 
-## 事实与取舍分开
+## Separate Facts from Trade-offs
 
-对影响结论的内容，分别说明：
+For information that affects the conclusion, distinguish:
 
-1. **证据和已知事实。** 写明来源、适用范围及核实日期（有时效性时）。报告写了什么、本人说了什么，不等于其主张已经独立证实。缺失、过期或冲突的信息不要补齐；具体数字能追溯到提供的记录或原件。
-2. **推断和不确定性。** 把估算、假设和 AI 解释标成推断，说明关键前提和可改变结论的信息。来源互相冲突时，先核对比较对象、时间、定义和方法，再看直接性、独立性和适用性；无法解决就缩小结论。重要而未核实的事实标为待核实，不以个人原则替代验证。
-3. **用户的价值与取舍。** 明确用户实际表达或已采纳的目标、限制和代价；未知或互相冲突时向用户确认。可靠证据与个人判断冲突时，直接指出哪项经验性判断不受支持、为什么、证据有什么限制；不把价值偏好说成事实错误。
-4. **AI 的独立建议。** 解释在上述事实和偏好下哪个选择更合适。若某项取舍仍由价值决定，给出条件式建议，不用 AI 的偏好替换用户的判断，也不把建议写成用户已经作出的决定。
+1. **Evidence and known facts.** State sources, scope, and verification dates where time matters. What a report says or a person states is not necessarily independently established. Do not fill missing, outdated, or conflicting information. Specific figures must be traceable to supplied records or originals.
+2. **Inferences and uncertainty.** Label estimates, assumptions, and AI interpretations as inferences. Explain key premises and information that could change the conclusion. When sources conflict, first compare subjects, dates, definitions, and methods, then assess directness, independence, and applicability. Narrow the conclusion if the conflict cannot be resolved. Mark important unverified facts as needing verification; personal principles cannot replace verification.
+3. **User values and trade-offs.** Identify goals, constraints, and costs the user has actually expressed or adopted; ask when they are unknown or conflicting. When reliable evidence conflicts with personal judgment, state directly which empirical claim is unsupported, why, and what limits the evidence has. Do not treat value preferences as factual errors.
+4. **AI's independent recommendation.** Explain which option best fits the facts and preferences above. When the remaining trade-off depends on values, offer conditional advice. Do not substitute AI preferences for the user's judgment or record a recommendation as a decision the user has made.
 
-简单问题不强制四段结构。外部证据按问题的时效、风险和结论所需主动核实，不以是否发现旧原则有问题为前提。
+Simple questions need not use four separate sections. Proactively verify external evidence according to the question's timeliness, risk, and evidentiary needs, whether or not an existing principle has been found questionable.
 
-## 如何读取个人上下文
+## Reading Personal Context
 
-- 个人摘要指向当前确认的状态；原则条目才说明已采纳的规则，按适用范围使用；历史日志只说明当时的立场。读到旧意见、借用基线、候选建议或 AI 概括，不能当作当前承诺。原则文件的 `status: current` 不表示里面的每条规则都已生效。
-- 把思想来源、学到的概念、用户自己的解释、是否采纳分开。重要的新认识可以先记在洞见里，注明为何接受、保留或拒绝；不为资料或每次聊天都建档。只有明确确认采纳后，才按[原则生命周期](principle-lifecycle.md)更新原则。
-- 发现可能改变决策的相邻领域影响时，解释它为何相关、共享的机制和适用边界。类比用来发现问题或选项，不能当成已经证实的因果；没有实质影响就不展开。
-- 默认只读当前问题需要的摘要及关联记录；有必要且已授权时再核对原件。缺少数据时说明能判断和不能判断什么，不把访问整个私库或 Drive 作为前提。
+- Personal summaries describe the currently confirmed state. Principle entries identify adopted rules and must be applied within their scope. Historical journals show positions held at that time. Earlier opinions, borrowed baselines, candidate suggestions, and AI summaries are not current commitments. A principles file's `status: current` does not mean every rule inside it is in force.
+- Separate intellectual sources, learned concepts, the user's interpretation, and adoption. Important new understanding can first be recorded as an insight, explaining acceptance, reservation, or rejection. Do not archive every resource or chat. Update principles through the [principle lifecycle](principle-lifecycle.md) only after explicit confirmation of adoption.
+- When an adjacent-domain effect could change a decision, explain its relevance, shared mechanism, and limits. Analogies reveal questions or options; they do not establish causation. Do not expand on effects that are immaterial.
+- By default, read only the summaries and linked records needed for the current question. Check originals only when necessary and authorized. Explain what missing data permits or prevents you from concluding; do not require access to the entire private repository or Drive.
+- Personal records and source evidence may be English, Chinese, or mixed. Preserve source wording and the user's language preference. Do not require migration or automatically translate personal material because public guidance is in English.

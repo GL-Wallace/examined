@@ -4,27 +4,27 @@ title: "{{title}}"
 date: "{{date}}"
 domains: []
 status: proposed            # proposed | approved | rejected
-links: []                   # 被修改的原则文件，以及支持本提案的日志
+links: []                   # Principle files being changed and journals supporting this proposal
 ---
 
 # {{title}}
 
-## 修改对象
+## Target
 
-（要修改的原则文件和原则编号；新增原则时写目标文件。）
+(Principle file and principle ID to change; for a new principle, specify the target file.)
 
-## 修改内容
+## Proposed Change
 
-（修改前与修改后的条目全文，或新增条目的全文，字段与原则文件的条目格式一致。）
+(Full entries before and after the change, or the full new entry. Use the same fields as entries in the principles file.)
 
-## 理由
+## Rationale
 
-（为什么要修改：哪些复盘或洞见支持这一修改。）
+(Why change: which reviews or insights support it.)
 
-## 影响
+## Impact
 
-（这一修改会影响哪些领域、哪些既有原则。）
+(Domains and existing principles affected.)
 
-## 审批结果
+## Approval Outcome
 
-（由我填写：批准或驳回，以及原因。）
+(I fill this in: approved or rejected, with reasons.)

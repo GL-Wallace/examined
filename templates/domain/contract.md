@@ -1,38 +1,38 @@
 ---
-title: "{{domain_title}}数据契约"
+title: "{{domain_title}} Data Contract"
 domains: ["{{domain_id}}"]
-version: 1                  # 私有仓库 manifest.yaml 中的 contract_version 须与此一致
+version: 1                  # Must match contract_version in the private repository's manifest.yaml
 ---
 
-# {{domain_title}}数据契约
+# {{domain_title}} Data Contract
 
-## 记录
+## Records
 
-| 记录 | 格式 | 形态 | 修改规则 |
+| Record | Format | Shape | Change rules |
 |---|---|---|---|
-| （记录名） | （sheets / markdown） | （rule / snapshot / event / period / view） | （按形态填写） |
+| (Record name) | (sheets / markdown) | (rule / snapshot / event / period / view) | (Specify according to shape) |
 
-形态含义：
+Shape meanings:
 
-- 规则 `rule`：计划和策略，可以修改，变更记入日志。
-- 快照 `snapshot`：某一时点的状态，当前值可更新，时点状态靠月度关账冻结。
-- 事件 `event`：发生过的一件事，只追加，错了追加更正。
-- 周期 `period`：一个周期的汇总与关账，关账后冻结。
-- 视图 `view`：由其他表计算得出，只读，可重建。
-- 预留：时序 `series`、文档 `document`。
+- Rule `rule`: plans and strategies; editable, with changes logged.
+- Snapshot `snapshot`: state at a point in time; current values may change, with point-in-time state frozen at monthly closing.
+- Event `event`: something that happened; append-only, with appended corrections for errors.
+- Period `period`: a period's summary and closing; frozen after closing.
+- View `view`: calculated from other tables; read-only and rebuildable.
+- Reserved: time series `series` and document `document`.
 
-## 来源
+## Sources
 
-每条记录都要能追溯来源：填 `_raw/` 中的文件名，或填"手动"。建议单设"来源"列。
+Every record must be traceable: enter a filename in `_raw/` or "manual". A dedicated "Source" column is recommended. Personal records and source evidence may be English, Chinese, or mixed; preserve source wording and the user's language preference without requiring migration or automatic translation.
 
-## 更正
+## Corrections
 
-事件类记录永远不改。发现错误时追加一行更正记录，写明被更正的行、新的值、原因和日期。（写明更正信息记在哪一列。）
+Never edit event records. Append a correction row identifying the original row, replacement value, reason, and date. (Specify which columns hold correction information.)
 
-## 粒度
+## Granularity
 
-（记录提取到多细。原件永久保留，可以先粗后细。）
+(How much detail to extract. Originals are retained permanently, so records may start coarse and become more detailed later.)
 
-## 校验规则
+## Validation Rules
 
-1. （本领域记录的校验规则。）
+1. (Validation rules for this domain's records.)

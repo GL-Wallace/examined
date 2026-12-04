@@ -1,32 +1,53 @@
 # Examined
 
-Examined 是一套个人决策 Skill。它帮你分开证据、推断、个人取舍与 AI 建议，并留下可以回溯的判断：**我当时怎么看，什么改变了我，后来发生了什么？**
+*The unexamined life is not worth living.*
 
-## 五分钟试用
+I'm building Examined as a personal intelligence skill. The idea is simple: AI should do more than answer questions or execute tasks. It should help us think better, make better decisions, and understand ourselves more deeply.
 
-在能读取本地文件的 AI 助手中打开这个仓库，给它这段指令：
+I envision a system that:
 
-> 读 SKILL.md。只使用 examples/demo-me 里的虚构记录，不读其他个人目录、不连接 Drive、不写文件。从总览开始：原先的判断是什么，什么改变了它？哪个取舍没有变？复盘结果能证明什么，又不能证明什么？
+- **Understands my context:** my background, goals, values, experiences, and constraints.
+- **Thinks across domains:** connects relevant ideas from science, finance, psychology, technology, and other fields.
+- **Challenges my assumptions:** puts evidence and sound reasoning ahead of agreement.
+- **Supports better decisions:** helps me weigh trade-offs, risks, opportunities, and long-term consequences.
+- **Helps me learn:** brings useful concepts and mental models into the discussion.
+- **Tracks intellectual evolution:** preserves how my beliefs, principles, and decisions change, and why.
 
-[打开虚构演示](examples/demo-me/README.md)。它不要求真实账户、云连接或用户个人数据。
+The most important part is not remembering *what I think today*. It is understanding **how I came to think this way, and how my thinking evolves**.
 
-## 开始自己的记录
+I don't want AI to think for me. I want it to help me become a better thinker.
 
-1. 在 Skill 仓库之外建立个人记录目录。可以从 [模板](templates/) 开始，或在 Python 3.10+ 环境安装 `PyYAML` 后运行 `python scripts/new_me.py ../examined-me`。生成器拒绝覆盖非空目录，也不会创建或上传远端仓库。
-2. 在对话中明确提供个人记录目录；本地脚本也支持 `EXAMINED_ME`。实际可读取什么由宿主权限决定。首次没有记录时，AI 只能给通用分析，不会推定你采纳了借用原则。
-3. 对重要讨论，确认草稿后才保存。随后用 `python scripts/check_me.py ../examined-me` 验证结构和关联。该检查不判断事实真假或生成内容质量。
+**Examined is an attempt to build an AI companion for a more examined life.**
 
-## 三个存储边界
+## Quick Start
 
-| 存储 | 用途 |
+The first release provides a workflow for examining decisions and tracing changes in judgment. It includes a fictional budgeting case and one fully documented domain: assets.
+
+Open this repository in an AI assistant that can read local files and give it this prompt:
+
+> Read SKILL.md. Use only the fictional records in examples/demo-me. Do not read other personal directories, connect to Drive, or write files. Start with the overview: What was the original judgment, and what changed it? Which priority stayed the same? What does the review establish, and what is still unknown?
+
+[Open the fictional demo](examples/demo-me/README.md). No real account, cloud connection, or personal data is required.
+
+## Start Your Own Records
+
+1. Create a personal records directory outside the skill repository. Start with the [templates](templates/), or install `PyYAML` in a Python 3.10+ environment and run `python scripts/new_me.py ../examined-me`. The script refuses to overwrite a nonempty directory and neither creates nor pushes a remote repository.
+2. Tell the assistant which personal records directory it may read. Local scripts also accept `EXAMINED_ME`. Access depends on your host's permissions. With no records, the assistant can give general analysis but should not assume you adopted any reference principles.
+3. Confirm drafts before saving. Run `python scripts/check_me.py ../examined-me` to check structure and links. It does not judge the truth or quality of the content.
+
+Public skill materials are in English. Your personal records and original evidence can be in English, Chinese, or both. Keep existing records and source wording as they are; no translation or migration is required.
+
+## Storage Boundaries
+
+| Storage | Purpose |
 |---|---|
-| 本公开仓库 | Skill、模板、校验器、完全虚构的示例 |
-| 个人记录目录 | 自己的原则、摘要、洞见、决定与复盘；可只在本地，需同步时单独管理权限 |
-| 私有 Google Drive | 原始报告、账单、导出和契约约定的记录；日志只留最少必要的事实和出处 |
+| This public repository | The skill, templates, validation tools, and wholly fictional examples |
+| Personal records directory | Your principles, summaries, insights, decisions, and reviews; keep it local or manage sync permissions separately |
+| Private Google Drive | Original reports, statements, exports, and any records specified by a domain contract; use only the necessary facts and source references in your journal |
 
-只授权处理当前问题所需的信息。别把真实案例改名换数字后用作公开示例；也别在 Issue、PR、测试、截图、提交信息或发布附件里放真实个人数据。
+Grant access only to what the current question needs. Do not turn a real case into a public example by changing names or numbers. Keep personal data out of issues, pull requests, tests, screenshots, commit messages, and release attachments.
 
-## 检查与发布
+## Verification and Release
 
 ```sh
 python -m pip install PyYAML openpyxl pytest
@@ -37,8 +58,8 @@ python scripts/privacy_scan.py --current-tree
 python scripts/privacy_scan.py --git-history
 ```
 
-在实际待发布的检出中运行检查；隐私扫描只是一道筛查，还要人工检查提交元数据和二进制附件。[首版说明与发布门槛](docs/release-v0.1.0.md)。
+Run these checks on the exact checkout you plan to publish. The privacy scan is a screening step; review commit metadata and binary attachments separately. See the [first-release notes and checklist](docs/release-v0.1.0.md).
 
-## 来源与许可声明
+## Attribution
 
-资产模块部分材料改自 [Personal Finance OS](https://github.com/GL-Wallace/personal-finance-os)，保留其 [MIT 版权及许可声明](licenses/personal-finance-os.txt)。该声明适用于来自该项目的材料。
+Parts of the assets module are adapted from [Personal Finance OS](https://github.com/GL-Wallace/personal-finance-os) and retain its [MIT copyright and license notice](licenses/personal-finance-os.txt). That notice applies to materials from that project.

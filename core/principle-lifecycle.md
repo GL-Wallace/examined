@@ -1,68 +1,68 @@
 ---
-title: 原则的提炼、生效、修订与退役
+title: Deriving, Adopting, Revising, and Retiring Principles
 ---
 
-# 原则的提炼、生效、修订与退役
+# Deriving, Adopting, Revising, and Retiring Principles
 
-## 提炼
+## Derivation
 
-一件事的结果有多种原因，所以原则不能从单次结果里直接得出：
+Outcomes have multiple causes; a principle cannot be inferred directly from a single result:
 
-1. 决策时拆开记录因素和假设。
-2. 复盘时做归因，不只评判对错。
-3. 从个人经历归纳时，同一个因素在至少 3 份不同经历的复盘或已确认认识变化（`insight_state: confirmed_change`）的洞见里起了作用，AI 才把它列为候选原则。重复记录同一条经历不累加；旧记录只有明确记载用户确认变化时才计入。
+1. Record factors and assumptions separately when making a decision.
+2. Attribute causes during review, rather than only judging right or wrong.
+3. When generalizing from personal experience, AI proposes a candidate principle only after the same factor played a role in at least three reviews or confirmed-change insights (`insight_state: confirmed_change`) about different experiences. Duplicate records of the same experience do not count again. Older records count only when they explicitly document the user's confirmation of change.
 
-纠正事实错误不受三份记录门槛限制。有可靠新证据影响适用条件，或我明确改变价值取舍时，可直接提议修订，说明依据与限制，仍需我批准。
+Correcting factual errors does not require three records. When reliable new evidence affects applicability, or I explicitly change a value trade-off, AI may directly propose a revision, explaining its basis and limits. My approval is still required.
 
-决策和复盘的记录方式见 [决策流程与日志](decision-flow.md)。
+See [decision flow and journals](decision-flow.md) for recording decisions and reviews.
 
-## 原则文件
+## Principle Files
 
-原则按文件组织，一个文件装多条原则：`constitution.md`、`trade-offs.md`、`domains/<id>.md`，都放在私有仓库的 `principles/` 下。文件头的 `type` 为 `principles`，`status` 固定为 `current`。模板见 [原则文件模板](../templates/principles.md)。
+Organize principles into files containing multiple entries: `constitution.md`, `trade-offs.md`, and `domains/<id>.md`, all under the private repository's `principles/`. Frontmatter uses `type: principles` and fixed `status: current`. See the [principles template](../templates/principles.md).
 
-## 条目结构
+## Entry Structure
 
-每条原则是正文中的一个小节，结构如下：
+Each principle is a section in the body containing:
 
-- 编号：文件内唯一，如 `assets-003`，供日志和修订提案引用。
-- 规则内容、层次、为什么采纳、适用条件、不适用的情形。
-- 证据链接、反例链接。
-- 来源：已有观点 / 借用基线 / 日志提炼。"借用基线"只说明参考出处，和是否采纳是两回事。候选或没有明确生效依据的条目不代表我的立场。
-- 置信度：低 / 中 / 高。
-- 状态：候选 / 生效 / 退役。退役的原则保留在原处，不删除。
+- ID: unique within its file, such as `assets-003`, for journals and amendment proposals to reference.
+- Rule, level, reason for adoption, conditions of applicability, and exclusions.
+- Evidence links and counterexample links.
+- Origin: existing view / borrowed baseline / derived from journals. "Borrowed baseline" identifies a reference source, independently of adoption. Candidates or entries without explicit grounds for adoption do not represent my position.
+- Confidence: low / medium / high.
+- State: candidate / adopted / retired. Retired principles stay in place; do not delete them.
 
-## 三个层次
+## Three Levels
 
-| 层次 | 例子 | 出错的可能 |
+| Level | Example | Likelihood of error |
 |---|---|---|
-| 核心共识 | 低成本、分散、长期持有；少吃加工食品、规律运动 | 很低，多方证据长期指向同一方向 |
-| 具体做法 | "债券比例等于年龄"；膳食指南里的具体限量 | 中等，随新证据改变 |
-| 我的参数 | 储备底线、配置比例、每周运动次数 | 最高，由我自己从原则推出 |
+| Core consensus | Low costs, diversification, long-term holding; less processed food, regular exercise | Very low; multiple sources of evidence have pointed in the same direction over time |
+| Specific practice | "Bond allocation equals age"; specific dietary guideline limits | Moderate; may change with new evidence |
+| My parameters | Reserve floor, allocation ratios, weekly exercise frequency | Highest; I derive them from principles myself |
 
-## 什么时候该改
+## When to Revise
 
-| 情况 | 处理 |
+| Situation | Response |
 |---|---|
-| 适用条件不再满足我的情况 | 原则本身没错，提出修订，按我的情况调整 |
-| 多份复盘中，依据这条原则的假设都没有成立 | 提出修订 |
-| 只是一时的感受，比如市场下跌后的动摇 | 不改原则，可以记一条 `insight` |
+| Applicability conditions no longer fit my circumstances | The principle itself may remain valid; propose a revision tailored to my circumstances |
+| Assumptions behind the principle failed across multiple reviews | Propose a revision |
+| A temporary feeling, such as doubt after a market decline | Do not change the principle; an `insight` may be recorded |
 
-修订默认针对具体做法和我的参数。核心共识要改，需要更多复盘证据，并说明为什么多方长期证据在我这里不成立。
+Revisions normally target specific practices and my parameters. Revising core consensus needs more review evidence and an explanation of why long-standing evidence from multiple sources does not apply to me.
 
-## 修改
+## Changes
 
-原则由 AI 提议、我批准。除下面的参数例外，原则文件通过 `principles/amendments/` 中的修订提案修改。修订提案模板见 [修订提案模板](../templates/amendment.md)。
+AI proposes principles; I approve them. Except for the parameter exception below, change principle files through amendment proposals in `principles/amendments/`. See the [amendment template](../templates/amendment.md).
 
-讨论中的建议和暂时判断留在日志，不直接成为原则。修订提案链接相关日志，说明为什么改变；仅保存一条日志不要求修改原则。
+Suggestions under discussion and provisional judgments stay in journals; they do not directly become principles. Amendment proposals link related journals and explain why to change. Saving a journal alone does not require a principle change.
 
-例外：只改"我的参数"的数值（如定投金额、储备底线）时，不写修订提案。写一份 `decision` 日志说明理由，再改原则文件里的数值，并在数值后链接这份日志。修订提案只用于规则本身的变化。
+Exception: when changing only a numeric value in "My parameters", such as recurring investment amounts or a reserve floor, no amendment proposal is needed. Write a `decision` journal explaining why, then update the value in the principles file and link the journal beside it. Amendment proposals are for changes to the rule itself.
 
-## 回流路径
+## Feedback Paths
 
-- 单领域的规律，进入 `principles/domains/<id>.md`。
-- 跨领域的取舍，进入 `trade-offs.md`。
-- 稳定的取舍规则，由 AI 提议升格为宪法修订，经我批准后合入。
+- Single-domain patterns go into `principles/domains/<id>.md`.
+- Cross-domain trade-offs go into `trade-offs.md`.
+- AI may propose elevating stable trade-off rules to a constitutional amendment; incorporate them after my approval.
 
-## 借用基线
+## Borrowed Baseline
 
-初版宪法借用 finance-os 的 `philosophy-constitution.md`，标注为"借用基线"。
+The initial constitution borrows from finance-os's `philosophy-constitution.md`, labeled "borrowed baseline".

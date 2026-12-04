@@ -1,18 +1,18 @@
 ---
 type: principles
-title: 开支取舍（虚构）
+title: Spending Priority (Fictional)
 date: "2026-01-08"
 domains: [assets]
 status: current
 links: []
 ---
 
-# 开支取舍（虚构）
+# Spending Priority (Fictional)
 
 ## assets-demo-01
 
-- 状态：生效（由虚构人物明确确认）。
-- 原则：在能承担的前提下保留工坊活动，不因排预算就默认取消。
-- 理由：这项活动带来的学习和社交对我重要。
-- 边界：若费用超出可承受范围，重新比较替代方案；这不是对未来价格的判断。
-- 来源：示例人物的价值取舍，不是外部事实。
+- Status: Active, explicitly adopted by the fictional person.
+- Principle: Keep attending the workshop while I can afford it; do not cut it by default when revising the budget.
+- Rationale: Its learning and social opportunities matter to me.
+- Boundary: Compare alternatives if the cost becomes unaffordable. This priority says nothing about future prices.
+- Source: The fictional person's values, not an external fact.

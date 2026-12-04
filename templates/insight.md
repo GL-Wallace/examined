@@ -3,29 +3,29 @@ type: insight
 title: "{{title}}"
 date: "{{date}}"
 domains: []
-status: final               # 本记录已经确认，不代表议题已经解决
+status: final               # Saving this record is confirmed; the question may remain unresolved
 insight_state: open          # open | reflection | confirmed_change
-links: []                   # 关联记录，从个人记录根目录起算
+links: []                   # Related records; paths from the personal records root
 ---
 
 # {{title}}
 
-各节用简短要点；原话默认不存，不强行写成认识变化。
+Use brief bullet points in each section. Do not retain verbatim remarks by default or force the record into a change in understanding.
 
-## 背景
+## Background
 
-（讨论的问题；影响判断的关键事实及来源，时效性事实注明核实日期或“需核实”。）
+(The question discussed; key facts affecting judgment and their sources. Give verification dates for time-sensitive facts or mark "Needs verification".)
 
-## 思考
+## Thinking
 
-- 原判断与新判断：（分别写明；未变化、未决或原判断未知时如实说明。写明变化属于事实判断、价值或标准、情境还是行动，不把更换行动当作改变观点。）
-- 何时与为何：（重要变化写明大致日期、触发证据或经历、当时的把握及依据；不事后补造。涉及新概念时，区分来源、概念、我的解释以及接受、保留或拒绝的理由。）
-- AI 的意见：（AI 当时的立场；我采纳、拒绝或保留了什么，未表态的不能当成认可。）
+- Earlier and current judgments: (State each separately. Be explicit if unchanged, unresolved, or the earlier judgment is unknown. Identify changes in factual judgment, values or standards, circumstances, or actions; a changed action is not itself a changed view.)
+- When and why: (For important changes, give the approximate date, triggering evidence or experience, confidence at the time, and its basis; do not reconstruct these after the fact. For new concepts, separate the source, concept, my interpretation, and reasons for acceptance, reservation, or rejection.)
+- AI's view: (AI's position at the time; what I accepted, rejected, or reserved judgment on. Silence does not count as agreement.)
 
-## 当前结果
+## Current Outcome
 
-（本人明确确认改变时才用 confirmed_change；没有确认变化的阶段性反思用 reflection；未决用 open，写明分歧和缺少的信息。记录洞见不等于采纳新原则。）
+(Use confirmed_change only when I explicitly confirm a change; reflection for interim reflection without confirmed change; open for unresolved questions, stating disagreements and missing information. Recording an insight does not adopt a new principle.)
 
-## 后续
+## Follow-up
 
-（未决问题和下一步；无后续时写“无”。继续讨论或形成决定后另写关联日志，不覆盖本次判断。）
+(Unresolved questions and next steps; write "None" if there are none. Record continued discussions or resulting decisions as separate linked journals without overwriting this judgment.)

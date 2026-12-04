@@ -1,31 +1,31 @@
 ---
-title: 分诊与分级加载
+title: Triage and Staged Loading
 ---
 
-# 分诊与分级加载
+# Triage and Staged Loading
 
-## 三个问题
+## Three Questions
 
-每次会话开头，AI 回答三个问题：
+At the start of each session, AI assesses:
 
-1. 涉及几个领域？
-2. 是否可逆？
-3. 影响大不大？
+1. How many domains are involved?
+2. Is the choice reversible?
+3. How large is its impact?
 
-## 三个档位
+## Three Levels
 
-| 档位 | 触发条件 | 加载内容 |
+| Level | Trigger | Load |
 |---|---|---|
-| 简答 | 单领域、可逆、影响小，或者只是概念问答 | 总览摘要和一个领域摘要 |
-| 标准 | 单领域的诊断或可逆决策 | 加上该领域的原则和记录 |
-| 完整 | 跨领域、不可逆或影响大 | 加上宪法、跨领域取舍、相关的历史日志 |
+| Brief | One domain, reversible, low impact, or a conceptual question | Overview summary and one domain summary |
+| Standard | Diagnosis or a reversible decision within one domain | Also load that domain's principles and records |
+| Full | Multiple domains, irreversible, or high impact | Also load the constitution, cross-domain trade-offs, and relevant historical journals |
 
-## 规则
+## Rules
 
-- 处在边界上时按高一档处理。
-- 标准档和完整档的回答开头用一行写明本次的领域、档位、加载的文件和缺少的信息；简答档不写。
-- 用户说"深入"或"简答"时，按要求改档。
+- Use the higher level in borderline cases.
+- Begin Standard and Full responses with one line identifying domains, level, loaded files, and missing information. Omit this line for Brief responses.
+- Change levels when the user asks to go deeper or keep it brief.
 
-## 判断牵涉的领域
+## Identifying Domains
 
-AI 先只读总览摘要，判断牵涉哪些领域，再读这些领域的摘要。系统不维护领域关系图。反复出现的跨领域关联，会通过日志沉淀到 `trade-offs.md`。分诊之后怎么回答、怎么记录，见 [对话方式](dialogue.md)。
+First read only the overview summary to identify relevant domains, then read those domain summaries. The system maintains no domain relationship graph. Recurring cross-domain connections accumulate through journals into `trade-offs.md`. See the [dialogue guide](dialogue.md) for responding and recording after triage.

@@ -1,271 +1,273 @@
-# Examined 设计文档
+# Examined Design Document
+
+> Historical design record. Names, sample versions, and decisions describe the design on 2026-10-30, including choices later superseded. Use [SKILL.md](../../../SKILL.md) and [core/](../../../core/) for current operating guidance. Legacy localized annotation examples are represented with Unicode escapes to preserve their original text.
 
 > The unexamined life is not worth living. — Socrates
 
-## 1. 意图
+## 1. Intent
 
-把个人的价值观、原则、现状和决策过程数据化，让任何 AI 读取后都能理解"我是谁、我信什么、我现在怎样"，并以此参与决策。最终目的不是让 AI 替我决策，而是通过与 AI 持续商量决策，提升我自己的认知与决策能力。
+Represent personal values, principles, current circumstances, and decision processes as data so any AI can understand "who I am, what I believe, and how things stand" and participate in decisions. The ultimate purpose is not to let AI decide for me, but to improve my own understanding and decision-making through ongoing deliberation with AI.
 
-两个基本观点：
+Two fundamental views:
 
-- 数据是客观的，不随个人意识而转移。
-- 日志记录认知的变化，和数据同样重要。
+- Data is objective and does not change with personal beliefs.
+- Journals record changes in understanding and are as important as data.
 
-## 2. 目标、非目标、反目标
+## 2. Goals, Non-Goals, and Anti-Goals
 
-目标：
+Goals:
 
-- 一套可迁移的方法（Skill），换 AI、换电脑都能用。
-- 一套私有的认知记录，能看出思考如何演变。
-- 一套以 Google Drive 为唯一权威的数据存放规则。
-- 第一个领域"资产"由 finance-os 改造并跑通，之后按同一模板逐个接入"健康"和"职业"。
+- A portable method (skill) that works across AIs and computers.
+- A private record of understanding that shows how thinking evolves.
+- Data-storage rules with Google Drive as the sole authority.
+- Adapt finance-os into the first domain, "assets," and make it work; then add "health" and "career" using the same template.
 
-非目标：
+Non-goals:
 
-- 本期不设计健康、职业两个领域的数据细节，只预留位置。
-- 不建数据库。只有遇到时序大数据（如 Apple Watch）时，才在分析时临时生成查询缓存，用完即弃。
-- 不做自动化交易、自动记账或任何代替本人执行的操作。
+- Do not design health or career data details in this phase; reserve their places only.
+- Do not build a database. Only when large time-series datasets arise (such as Apple Watch data), generate a temporary query cache during analysis and discard it afterward.
+- Do not automate trading, bookkeeping, or any action performed on my behalf.
 
-反目标（技术上能用、但等于失败的情况）：
+Anti-goals (technically usable outcomes that would still mean failure):
 
-- AI 顺着我说，没有挑战我的判断。
-- 原则变成一句口号，没有适用条件和反例，无法修正。
-- 同一份数据出现两个权威版本。
-- 新增一个领域，需要改动多处、多套命名。
+- The AI agrees with me without challenging my judgment.
+- Principles become slogans without applicability conditions or counterexamples and cannot be revised.
+- The same data has two authoritative versions.
+- Adding a domain requires changes in many places and multiple naming schemes.
 
-## 3. 约束
+## 3. Constraints
 
-- 主要使用场景：网页版 ChatGPT，通过 Google Drive 连接器和 GitHub 连接器读取。已实测可用。本地 AI 工具（如 Trae）为可选场景。
-- 操作系统 Linux，没有官方 Drive 桌面客户端。
-- AI 可以直接读取原始数据，不做脱敏。
-- 不在公开位置存放任何真实个人数据。
+- Primary use: ChatGPT on the web, reading through Google Drive and GitHub connectors. This was tested successfully. Local AI tools (such as Trae) are optional.
+- Linux operating system, with no official Drive desktop client.
+- AI may read original data directly, without redaction.
+- Never store real personal data in public locations.
 
-## 4. 命名规则
+## 4. Naming Rules
 
-所有标识符（仓库名、文件夹名、文件名、领域 id、字段名）一律使用英文小写，单词之间用连字符连接，不夹杂中文。文件的正文内容一律用中文，标识符在正文中出现时放进代码格式。每份文件的中文标题写在文件头的 `title` 字段里。
+All identifiers (repository names, folder names, filenames, domain IDs, and field names) use lowercase English with hyphens between words and no Chinese characters. Under this historical design, all document bodies are written in Chinese; identifiers appearing in prose use code formatting. Each document's Chinese title goes in the frontmatter `title` field.
 
-两个例外：Python 脚本按语言惯例用下划线（如 `check_life.py`）；资产账本沿用 finance-os 的表名和列名（如 `02 Balance Sheet`），因为 16 份方法文档引用了这些名称。
+Two exceptions: Python scripts use underscores by language convention (for example `check_life.py`); the assets ledger retains finance-os sheet and column names (for example `02 Balance Sheet`) because 16 method documents reference them.
 
-命名对应的设计含义：
+Design meaning behind the names:
 
-| 名称 | 是什么 | 为什么叫这个 |
+| Name | What It Is | Why This Name |
 |---|---|---|
-| `examined` | Skill 仓库：方法 | 审视的方法本身，不属于任何人 |
-| `examined-life` | GitHub 私有仓库：认知 | "被审视的人生"，是我的原则与思考 |
-| `examined-life` | Google Drive 文件夹：事实 | 和私有仓库同名：同一个人，分两处存放，私有仓库放文字认知，Drive 放数据事实 |
-| `assets` / `health` / `career` | 领域 id | 资产、健康、教育与职业 |
+| `examined` | Skill repository: methods | The method of examination itself, belonging to no individual |
+| `examined-life` | Private GitHub repository: understanding | "The examined life": my principles and thinking |
+| `examined-life` | Google Drive folder: facts | Same name as the private repository: one person, two locations; written understanding in the repository, factual data in Drive |
+| `assets` / `health` / `career` | Domain IDs | Assets, health, education and career |
 
-## 5. 关键决定
+## 5. Key Decisions
 
-1. 两个独立仓库。本地使用时，私有仓库 clone 到 `examined/life/`，并在 Skill 仓库的 `.gitignore` 中忽略。也可以用环境变量 `EXAMINED_LIFE` 指向其他位置。网页版 ChatGPT 通过 GitHub 连接器分别读取两个仓库。
-2. Drive 是数据的唯一权威，不建数据库。ChatGPT 直接读取，Sheets 自带版本历史。
-3. 结构化数据用原生 Sheets，只追加行。连接器能写入时 AI 直接追加；不能写入时 AI 给出可粘贴的行，由我录入。
-4. 文件夹按领域划分。数据形态（快照、事件等）写在每张表的契约里，不作为文件夹。
+1. Two independent repositories. For local use, clone the private repository into `examined/life/` and ignore it in the skill repository's `.gitignore`. Alternatively, point `EXAMINED_LIFE` to another location. ChatGPT on the web reads the two repositories separately through the GitHub connector.
+2. Drive is the sole authority for data; no database. ChatGPT reads it directly, and Sheets provides version history.
+3. Use native Sheets for structured data, appending rows only. When the connector can write, the AI appends directly; otherwise it provides rows I can paste.
+4. Organize folders by domain. Data shapes (snapshot, event, etc.) belong in each sheet's contract, not in the folder structure.
 
-## 6. 总体结构
+## 6. Overall Structure
 
-| 容器 | 位置 | 内容 | 性质 |
+| Container | Location | Content | Nature |
 |---|---|---|---|
-| `examined` | GitHub 仓库（可公开） | 方法：分诊、决策流程、数据规则、领域方法、校验脚本 | 可复用，不含个人信息 |
-| `examined-life` | GitHub 私有仓库 | 认知：原则、日志、摘要、结算结论、清单 | 纯文字，git 记录思考的演变 |
-| `examined-life/` | Google Drive 文件夹 | 事实：原件、结构化记录、冻结快照 | 唯一的数据权威 |
+| `examined` | GitHub repository (may be public) | Methods: triage, decision process, data rules, domain methods, validation scripts | Reusable, without personal information |
+| `examined-life` | Private GitHub repository | Understanding: principles, journals, summaries, closing conclusions, manifest | Text only; git records the evolution of thinking |
+| `examined-life/` | Google Drive folder | Facts: originals, structured records, frozen snapshots | Sole data authority |
 
-AI 的读取路径：
+AI reading path:
 
-1. 读取 Skill 的 `SKILL.md`，了解方法。
-2. 读取私有仓库根目录的 `manifest.yaml`，得到已启用的领域，以及每个领域在 Drive 中的位置。
-3. 读取 `summaries/overview.md` 进行分诊，再按需要往下读取。
+1. Read the skill's `SKILL.md` to understand the method.
+2. Read `manifest.yaml` at the private repository root to discover enabled domains and each domain's Drive location.
+3. Read `summaries/overview.md` for triage, then read further as needed.
 
-领域只在 `manifest.yaml` 中定义一次。Skill、私有仓库、Drive 三处使用同一个领域 id。Skill 不写死领域列表，只规定一个领域必须包含哪些部分。
+Define domains once, in `manifest.yaml`. Use the same domain ID across the skill, private repository, and Drive. The skill does not hardcode a domain list; it defines only the components each domain must provide.
 
-## 7. Skill 仓库：`examined`
+## 7. Skill Repository: `examined`
 
 ```text
 examined/
-  SKILL.md                     入口：分诊、分级加载、路由、AI 职能摘要
+  SKILL.md                     Entry: triage, progressive loading, routing, AI-role summary
   core/
-    triage.md                  分诊三问与加载档位规则
-    decision-flow.md           决策流程与日志结构
-    ai-roles.md                AI 三职能与启发规则
-    data-model.md              数据形态、三层数据、数据流、更正规则
-    principle-lifecycle.md     原则的提炼、生效、修订、退役
-    domain-contract.md         一个领域必须提供的部分
+    triage.md                  Three triage questions and loading-tier rules
+    decision-flow.md           Decision workflow and journal structure
+    ai-roles.md                Three AI roles and elicitation rules
+    data-model.md              Data shapes, three layers, flow, correction rules
+    principle-lifecycle.md     Principle extraction, activation, amendment, retirement
+    domain-contract.md         Required components of a domain
   templates/
-    manifest.yaml              私有仓库清单模板
-    decision.md                决策日志模板
-    insight.md                 洞见模板
-    review.md                  复盘模板
-    principles.md              原则文件模板（含单条原则的条目格式）
-    amendment.md               修订提案模板
-    summary.md                 领域摘要模板
-    period.md                  关账结论模板
-    domain/                    新建领域时复制的骨架
+    manifest.yaml              Private-repository manifest template
+    decision.md                Decision-journal template
+    insight.md                 Insight template
+    review.md                  Review template
+    principles.md              Principles-file template, including individual entries
+    amendment.md               Amendment-proposal template
+    summary.md                 Domain-summary template
+    period.md                  Closing-conclusion template
+    domain/                    Scaffold copied when creating a domain
   domains/
-    assets/                    第一个领域，由 finance-os 改造
-      domain.md                领域入口：路由与加载规则
-      contract.md              数据契约：五张表、形态、校验规则
-      references/              finance-os 的方法文档
-      ledger-template.xlsx     空白账本模板
+    assets/                    First domain, adapted from finance-os
+      domain.md                Domain entry: routing and loading rules
+      contract.md              Data contract: five sheets, shapes, validation rules
+      references/              finance-os method documents
+      ledger-template.xlsx     Blank ledger template
   scripts/
-    check_life.py              校验私有仓库结构、清单、文件头
-    check_skill.py             校验 Skill 自身的链接与结构
-    privacy_scan.py            防止个人数据进入 Skill 仓库
-    assets/validate_ledger.py  资产账本校验（来自 finance-os）
-  tests/                       脚本的测试与合成样例数据
-  agents/openai.yaml           ChatGPT 等平台的接入说明
+    check_life.py              Validate private-repository structure, manifest, frontmatter
+    check_skill.py             Validate the skill's own links and structure
+    privacy_scan.py            Prevent personal data entering the skill repository
+    assets/validate_ledger.py  Assets-ledger validation, from finance-os
+  tests/                       Script tests and synthetic sample data
+  agents/openai.yaml           Integration instructions for ChatGPT and other platforms
 ```
 
-### 7.1 分诊与分级加载
+### 7.1 Triage and Progressive Loading
 
-每次会话开头，AI 回答三个问题：
+At the beginning of every session, the AI answers three questions:
 
-1. 涉及几个领域？
-2. 是否可逆？
-3. 影响大不大？
+1. How many domains are involved?
+2. Is the decision reversible?
+3. Is the impact large?
 
-| 档位 | 触发条件 | 加载内容 |
+| Tier | Trigger | Load |
 |---|---|---|
-| 简答 | 单领域、可逆、影响小，或者只是概念问答 | 总览摘要和一个领域摘要 |
-| 标准 | 单领域的诊断或可逆决策 | 加上该领域的原则和记录 |
-| 完整 | 跨领域、不可逆或影响大 | 加上宪法、跨领域取舍、相关的历史日志 |
+| Brief | One domain, reversible, low impact, or just a concept question | Overview summary and one domain summary |
+| Standard | Diagnosis or a reversible decision within one domain | Also that domain's principles and records |
+| Full | Cross-domain, irreversible, or high impact | Also the constitution, cross-domain trade-offs, and relevant historical journals |
 
-处在边界上时按高一档处理。回答开头用一行写明本次的档位和加载的文件。用户说"深入"或"简答"时，按要求改档。
+When borderline, use the higher tier. Begin the answer with one line stating the tier and loaded files. Change the tier when the user requests "in depth" or "brief."
 
-AI 通读所有领域的摘要后，自行判断牵涉哪些领域。系统不维护领域关系图。反复出现的跨领域关联，会通过日志沉淀到 `trade-offs.md`。
+After reading all domain summaries, the AI determines which domains are involved. The system maintains no domain relationship graph. Recurring cross-domain relationships accumulate in `trade-offs.md` through journals.
 
-### 7.2 AI 三职能
+### 7.2 Three AI Roles
 
-- 信息扩展：在广度上补充我没考虑到的选项和因素，在深度上把问题对应到已有的思维模型和领域知识。
-- 跨领域关联推理：指出一个决策对其他领域的影响。
-- 认知镜子：指出盲点，指出与既有原则或过去判断之间的矛盾。
+- Information expansion: broaden the options and factors I have not considered, and deepen the discussion by relating the problem to established mental models and domain knowledge.
+- Cross-domain reasoning: identify a decision's effects on other domains.
+- Cognitive mirror: identify blind spots and conflicts with existing principles or past judgments.
 
-启发规则（写入 `core/ai-roles.md`）：
+Elicitation rules (written into `core/ai-roles.md`):
 
-1. 先问后答：先让我说出判断和理由，再进行补充。
-2. 强化反方：把我没选的选项论证到最强。
-3. 对照过去：引用我过去的日志和原则。
-4. 给出框架：说明这类问题在已有知识中是怎么被思考的。
-5. 收尾追问：会话结束时问"今天哪个想法变了"。
-6. 间隔回访：适时翻出旧的洞见，问"现在还这么认为吗"。
+1. Ask before answering: let me state my judgment and reasons before adding to them.
+2. Strengthen the opposing case: make the strongest argument for the options I did not choose.
+3. Compare with the past: cite my past journals and principles.
+4. Provide a framework: explain how established knowledge approaches this kind of problem.
+5. Closing question: at session end, ask "Which idea changed today?"
+6. Revisit after an interval: bring up old insights when appropriate and ask "Do you still think so?"
 
-### 7.3 决策流程
+### 7.3 Decision Workflow
 
-初判 → AI 扩展 → 再判 → 质询 → 我决定 → 记录日志 → 到期复盘。
+Initial judgment -> AI expansion -> revised judgment -> challenge -> my decision -> journal entry -> scheduled review.
 
-日志记录三次判断（初判、再判、决定）之间的差异。差异本身就是认知变化的证据。
+The journal records differences among the three judgments (initial, revised, and final decision). Those differences are themselves evidence of changes in understanding.
 
-## 8. 私有仓库：`examined-life`
+## 8. Private Repository: `examined-life`
 
 ```text
 examined-life/
-  manifest.yaml                清单：唯一的配置入口
-  README.md                    本仓库的规则说明
+  manifest.yaml                Manifest: sole configuration entry
+  README.md                    Repository rules
   principles/
-    constitution.md            宪法，最高层
-    trade-offs.md              跨领域取舍，与宪法分开存放
+    constitution.md            Constitution, highest level
+    trade-offs.md              Cross-domain trade-offs, separate from the constitution
     domains/
-      assets.md                领域原则
+      assets.md                Domain principles
     amendments/
-      2026-11-02-xxx.md        修订提案
+      2026-11-02-xxx.md        Amendment proposal
   journal/
     decisions/2026/2026-10-30-xxx.md
     insights/2026/2026-10-30-xxx.md
     reviews/2026/2026-12-30-xxx.md
   summaries/
-    overview.md                跨领域总览，分诊时最先读取
+    overview.md                Cross-domain overview, read first during triage
     assets.md
   periods/
-    assets/2026-10.md          关账结论，关账后冻结
+    assets/2026-10.md          Closing conclusion, frozen after closing
 ```
 
-| 目录 | 谁写 | 何时写 | 修改规则 |
+| Location | Author | When | Mutation Rule |
 |---|---|---|---|
-| `manifest.yaml` | 我，AI 可以提议 | 新增领域、Drive 位置变化时 | 可以修改 |
-| `principles/` | AI 提议，我批准 | 复盘中提炼出规律时 | 只能通过 `amendments/` 修改 |
-| `journal/` | AI 起草，我审阅 | 会话结束时 | 只追加，复盘另起文件 |
-| `summaries/` | AI | 每次整理数据后 | 整体覆盖，靠 git 保留变化轨迹 |
-| `periods/` | AI 起草，我确认 | 关账时 | 关账后冻结 |
+| `manifest.yaml` | Me; AI may propose | Adding a domain or changing a Drive location | May be modified |
+| `principles/` | AI proposes; I approve | Patterns emerge during reviews | Modify only through `amendments/` |
+| `journal/` | AI drafts; I review | At session end | Append only; reviews get new files |
+| `summaries/` | AI | After each data-organization pass | Replace entirely; git retains the change history |
+| `periods/` | AI drafts; I confirm | At closing | Frozen after closing |
 
-### 8.1 文件头
+### 8.1 Frontmatter
 
-每份文件都以 YAML 文件头开始，方便检索和校验：
+Every file begins with YAML frontmatter for search and validation:
 
 ```yaml
 ---
 type: decision          # decision | insight | review | principles | amendment | summary | period
-title: 是否提前还房贷
+title: Whether to repay the mortgage early
 date: 2026-10-30
 domains: [assets, career]
-status: open            # 取值见下表
-links: []               # 关联的其他文件，写相对路径
+status: open            # Allowed values below
+links: []               # Related files, using relative paths
 ---
 ```
 
-| type | 允许的 status |
+| type | Allowed status |
 |---|---|
-| `decision` | `open`（待复盘）、`reviewed`（已复盘） |
+| `decision` | `open` (awaiting review), `reviewed` (review completed) |
 | `insight` | `final` |
 | `review` | `final` |
 | `principles` | `current` |
-| `amendment` | `proposed`、`approved`、`rejected` |
+| `amendment` | `proposed`, `approved`, `rejected` |
 | `summary` | `current` |
 | `period` | `closed` |
 
-字段含义和必填项：
+Field meanings and requirements:
 
-- `date`：日志、修订提案、关账结论是创建日期；`summary` 和 `principles` 是最后更新日期。
-- `decision` 必填 `review_on`（复盘日期）。`review` 必填 `reviews`（指向被复盘的决策文件）。
-- 决策被复盘后，只允许把 `status` 从 `open` 改为 `reviewed`，这是唯一一处允许修改已入库日志的地方。
-- 洞见不改状态。新洞见推翻旧洞见时，在新文件的 `links` 里指向旧文件。
-- `period` 在关账完成时一次生成，状态直接为 `closed`，之后不再修改。
+- `date`: creation date for journals, amendment proposals, and closing conclusions; last-updated date for `summary` and `principles`.
+- `decision` requires `review_on` (review date). `review` requires `reviews` (pointing to the decision file being reviewed).
+- After a decision is reviewed, only `status` may change from `open` to `reviewed`. This is the sole permitted modification to an already-recorded journal entry.
+- Insight status does not change. When a new insight overturns an old one, link to the old file in the new file's `links`.
+- Generate a `period` once when closing is complete, directly with status `closed`; do not modify it afterward.
 
-### 8.2 日志的三种类型
+### 8.2 Three Journal Types
 
-不设门槛。会话结束时，AI 判断本次会话属于哪一类，并问我是否记录：
+No minimum threshold. At session end, the AI classifies the session and asks whether I want to record it:
 
-| 类型 | 何时用 | 内容 |
+| Type | When | Content |
 |---|---|---|
-| `decision` 决策 | 做了或准备做一个选择 | 背景、初判、AI 扩展、再判、质询、决定、因素及权重、假设、预期、复盘日期 |
-| `insight` 洞见 | 讨论或学习中出现了新认识或观点变化 | 原来怎么想、现在怎么想、为什么变 |
-| `review` 复盘 | 决策到了复盘日期 | 结果、逐条核对假设、归因（判断 / 运气 / 外部因素）、学到什么 |
+| `decision` | A choice was made or is being considered | Context, initial judgment, AI expansion, revised judgment, challenge, decision, factors and weights, assumptions, expectations, review date |
+| `insight` | Discussion or learning produces new understanding or a changed view | Previous view, current view, why it changed |
+| `review` | A decision reaches its review date | Results, assumption-by-assumption checks, attribution (judgment / luck / external factors), lessons |
 
-闲聊不记录。日志不按领域分文件夹，领域写在文件头的 `domains` 字段里。
+Do not record casual chat. Do not organize journal folders by domain; domains belong in frontmatter's `domains` field.
 
-### 8.3 原则的提炼
+### 8.3 Extracting Principles
 
-一件事的结果有多种原因，所以原则不能从单次结果里直接得出：
+An outcome can have multiple causes, so a principle cannot be drawn directly from a single result:
 
-1. 决策时拆开记录因素和假设。
-2. 复盘时做归因，不只评判对错。
-3. 同一个因素在至少 3 份复盘或洞见里起了作用，AI 才把它列为候选原则。
+1. Record factors and assumptions separately at decision time.
+2. Attribute causes during review, rather than judging only right or wrong.
+3. Only after the same factor matters in at least three reviews or insights may the AI list it as a candidate principle.
 
-原则按文件组织，一个文件装多条原则：`constitution.md`、`trade-offs.md`、`domains/<id>.md`。文件头的 `type` 为 `principles`，`status` 固定为 `current`。每条原则是正文中的一个小节，结构如下：
+Organize principles into files containing multiple entries: `constitution.md`, `trade-offs.md`, and `domains/<id>.md`. Frontmatter uses `type: principles` and fixed `status: current`. Each principle is a subsection in the body with this structure:
 
-- 编号：文件内唯一，如 `assets-003`，供日志和修订提案引用。
-- 规则内容、适用条件、不适用的情形。
-- 证据链接、反例链接。
-- 来源：已有观点 / 借用基线 / 日志提炼。
-- 置信度：低 / 中 / 高。
-- 状态：候选 / 生效 / 退役。退役的原则保留在原处，不删除。
+- ID: unique within the file, for example `assets-003`, for journals and amendment proposals to reference.
+- Rule, applicability conditions, and situations where it does not apply.
+- Evidence links and counterexample links.
+- Origin: existing view / borrowed baseline / extracted from journals.
+- Confidence: low / medium / high.
+- State: candidate / active / retired. Retired principles stay in place and are not deleted.
 
-原则的回流路径：
+Feedback paths for principles:
 
-- 单领域的规律，进入 `principles/domains/<id>.md`。
-- 跨领域的取舍，进入 `trade-offs.md`。
-- 稳定的取舍规则，由 AI 提议升格为宪法修订，经我批准后合入。
+- Single-domain patterns enter `principles/domains/<id>.md`.
+- Cross-domain trade-offs enter `trade-offs.md`.
+- For stable trade-off rules, the AI proposes promotion to a constitutional amendment, merged after my approval.
 
-初版宪法借用 finance-os 的 `philosophy-constitution.md`，标注为"借用基线"。
+The initial constitution borrows finance-os's `philosophy-constitution.md`, labeled "borrowed baseline."
 
-### 8.4 清单 `manifest.yaml`
+### 8.4 Manifest: `manifest.yaml`
 
 ```yaml
 version: 1
-drive_root: examined-life          # Drive 中的顶层文件夹名，下面的路径都相对于它
+drive_root: examined-life          # Top-level Drive folder; paths below are relative to it
 domains:
   - id: assets
-    title: 资产
+    title: Assets
     status: active                 # active | planned
-    contract_version: 1            # 对应 Skill 中 domains/assets/contract.md 文件头的 version
+    contract_version: 1            # Matches version in the skill's domains/assets/contract.md frontmatter
     drive:
       records: assets
       raw: _raw/assets
@@ -274,116 +276,116 @@ domains:
         kind: sheets               # sheets | markdown
         file: assets-ledger
   - id: health
-    title: 健康
+    title: Health
     status: planned
   - id: career
-    title: 教育与职业
+    title: Education and Career
     status: planned
 ```
 
-## 9. Drive 文件夹：`examined-life/`
+## 9. Drive Folder: `examined-life/`
 
 ```text
 examined-life/
-  _inbox/                      暂存区：还没处理的原件，保留原文件名
-  _raw/                        原件归档，只读；体积大，可设为仅在线存储
+  _inbox/                      Staging: unprocessed originals, retaining original filenames
+  _raw/                        Original archive, read-only; large files may be online-only
     assets/
       2026-10-31-cmb-statement.pdf
-  _archive/                    关账后冻结的快照，只读
+  _archive/                    Frozen snapshots after closing, read-only
     assets/2026-10-assets-ledger.xlsx
-  assets/                      该领域的记录
-    assets-ledger              Google Sheets：finance-os 五张表
-  health/                      预留
-  career/                      预留
+  assets/                      Domain records
+    assets-ledger              Google Sheets: five finance-os sheets
+  health/                      Reserved
+  career/                      Reserved
 ```
 
-规则：
+Rules:
 
-- 第一层平铺。带 `_` 前缀的是系统文件夹，其余是领域文件夹，名称等于领域 id。领域变大时在自己内部细分，不改动第一层。
-- 原件命名统一为 `YYYY-MM-DD-描述.扩展名`，描述部分用英文小写和连字符。原件只新增，不改名，不覆盖。
-- 记录的格式按数据本身来定：结构固定、反复出现、需要计算的，用 Google Sheets；叙述性、结构不固定的，用 Drive 里的 `.md` 普通文件。外部来的东西保留原格式，放在 `_raw/`。
+- Keep the first level flat. Folders prefixed with `_` are system folders; the others are domain folders named after their domain IDs. Subdivide within a growing domain without changing the first level.
+- Standardize original filenames as `YYYY-MM-DD-description.extension`, with lowercase English and hyphens in the description. Originals are append only; never rename or overwrite them.
+- Choose record formats according to the data: use Google Sheets for fixed, recurring structures requiring calculations; use ordinary `.md` files in Drive for narrative or variable structures. Preserve external material's original format in `_raw/`.
 
-## 10. 数据模型
+## 10. Data Model
 
-### 10.1 三层数据
+### 10.1 Three Data Layers
 
-| 层 | 位置 | 内容 | 谁来写 | 修改规则 |
+| Layer | Location | Content | Author | Mutation Rule |
 |---|---|---|---|---|
-| 原件 | Drive `_raw/` | 证据：对账单、导出包、报告 | 外部产生 | 永不修改 |
-| 记录 | Drive `<领域>/` | 事实：结构化的条目 | 我，或 AI 辅助 | 只追加；错了追加更正 |
-| 摘要 | 私有仓库 `summaries/` | 状态：现状、趋势、异常 | AI 生成 | 整体覆盖 |
+| Originals | Drive `_raw/` | Evidence: statements, export packages, reports | External sources | Never modify |
+| Records | Drive `<domain>/` | Facts: structured entries | Me, optionally assisted by AI | Append only; append corrections for errors |
+| Summaries | Private repository `summaries/` | State: current circumstances, trends, anomalies | AI-generated | Replace entirely |
 
-AI 回答问题时按 摘要 → 记录 → 原件 的顺序往下读，只有需要核对时才打开原件。每条记录都要能追溯来源：填 `_raw/` 中的文件名，或填"手动"。来源写在哪一列由领域契约规定；新领域建议单设"来源"列，资产领域写在已有的 `NOTES` 列（见第 11 节）。
+When answering, the AI reads summaries -> records -> originals, opening originals only when verification is needed. Every record must have traceable provenance: a filename in `_raw/` or "Manual." The domain contract defines the provenance column. For new domains, a separate source column is recommended; assets uses the existing `NOTES` column (see section 11).
 
-### 10.2 数据形态
+### 10.2 Data Shapes
 
-每张表在契约中声明自己的形态。形态决定了这张表怎么修改、怎么校验：
+Each sheet declares its shape in the contract. The shape determines mutation and validation rules:
 
-| 形态 | 含义 | 资产领域中的例子 | 修改规则 |
+| Shape | Meaning | Assets Example | Mutation Rule |
 |---|---|---|---|
-| 规则 `rule` | 计划和策略 | `01 Rules` | 可以修改，变更记入日志 |
-| 快照 `snapshot` | 某一时点的状态 | `02 Balance Sheet` | 当前值可更新；时点状态靠月度关账冻结到 `_archive/` |
-| 事件 `event` | 发生过的一件事 | `04 Investment Flow` | 只追加，错了追加更正行 |
-| 周期 `period` | 一个周期的汇总与关账 | `03 Monthly History` | 关账后该行冻结 |
-| 视图 `view` | 由其他表计算得出 | `00 Dashboard` | 只读，可重建 |
+| `rule` | Plans and policy | `01 Rules` | May be modified; log changes |
+| `snapshot` | State at a point in time | `02 Balance Sheet` | Current values may be updated; monthly closing freezes point-in-time state in `_archive/` |
+| `event` | Something that happened | `04 Investment Flow` | Append only; append correction rows for errors |
+| `period` | Summary and closing for a period | `03 Monthly History` | Freeze the row after closing |
+| `view` | Computed from other sheets | `00 Dashboard` | Read-only, rebuildable |
 
-预留给后续领域的形态：时序 `series`（如 Apple Watch）、文档 `document`（如体检报告）。
+Shapes reserved for later domains: `series` (such as Apple Watch data) and `document` (such as a medical examination report).
 
-### 10.3 更正规则
+### 10.3 Correction Rules
 
-事件类记录永远不改。发现错误时，追加一行更正记录，写明被更正的行、新的值、原因和日期；更正信息写在哪一列由领域契约规定。计划与事实分开记录，两者的偏差只报告，不回填。
+Never modify event records. When an error is found, append a correction row specifying the affected row, new value, reason, and date; the domain contract defines where correction information goes. Record plans and facts separately. Report deviations without backfilling facts.
 
-### 10.3.1 月度关账
+### 10.3.1 Monthly Closing
 
-关账是周期形态的落点，按以下顺序进行：
+Closing completes the period shape, in this order:
 
-1. 整理 `_inbox/`（见 10.5）。
-2. 校验记录，填写 `03 Monthly History` 当月行，`CLOSE STATUS` 置为已关账。
-3. 将账本导出为 xlsx，存入 `_archive/<领域>/YYYY-MM-<文件名>.xlsx`，作为冻结快照。
-4. 生成 `periods/<领域>/YYYY-MM.md`，状态为 `closed`。
-5. 重新生成该领域摘要和 `overview.md`，提交到私有仓库。
+1. Organize `_inbox/` (see 10.5).
+2. Validate records, fill the current month's row in `03 Monthly History`, and set `CLOSE STATUS` to closed.
+3. Export the ledger as xlsx to `_archive/<domain>/YYYY-MM-<filename>.xlsx` as a frozen snapshot.
+4. Generate `periods/<domain>/YYYY-MM.md` with status `closed`.
+5. Regenerate the domain summary and `overview.md`, and commit to the private repository.
 
-### 10.4 粒度
+### 10.4 Granularity
 
-每个领域在自己的契约中决定记录要提取到多细。原件永久保留，所以记录可以先粗后细，以后需要时再从原件重新提取。
+Each domain's contract determines how much detail to extract into records. Originals are retained permanently, so records can begin coarse and become finer later by re-extracting from originals when needed.
 
-### 10.5 数据流
+### 10.5 Data Flow
 
 ```text
-产生 → _inbox/ → 整理：识别领域、改名、移入 _raw/<领域>/
-     → 提取到 records，填写来源 → 校验
-     → AI 生成摘要，提交到私有仓库
-     → 决策会话 → 日志 → 到期复盘 → 提炼原则
+Created -> _inbox/ -> organize: identify domain, rename, move into _raw/<domain>/
+        -> extract into records, fill provenance -> validate
+        -> AI generates summaries, commit to the private repository
+        -> decision session -> journal -> scheduled review -> extract principles
 ```
 
-整理（从 `_inbox` 到生成摘要）绑定在每月关账时进行。数据少时，也可以随时手动触发。`_inbox` 里还留着文件，就表示还有待处理的内容；AI 在整理开始时先报告收件箱里的文件数和各自所属的领域。
+Organization (from `_inbox` through summary generation) happens at monthly closing. With little data, it may also be triggered manually at any time. Files remaining in `_inbox` indicate pending work. At the start of organization, the AI reports the inbox file count and each file's domain.
 
-## 11. 资产领域（第一个模块）
+## 11. Assets Domain (First Module)
 
-由 finance-os（`personal-finance-os` v0.7）改造而来：
+Adapted from finance-os (`personal-finance-os` v0.7):
 
-- `references/` 下的 16 份方法文档和五张表的账本结构原样保留，内容不改，只调整路径和入口。表头在第 4 行，CNY / USD / HKD 不合并计算。账本不加列。
-- 来源与更正：来源写在 `NOTES` 列，格式为 `来源：<_raw 文件名>` 或 `来源：手动`。`04 Investment Flow` 的更正是追加一行冲销行（金额取反），`NOTES` 写 `更正：第 N 行，原因`，再追加一行正确的记录。这两条约定写进 `contract.md`。
-- 原 `SKILL.md` 的路由和 17 条操作规则迁入 `domains/assets/domain.md`。通用的分诊档位以 `core/triage.md` 为准；`references/reasoning-protocol.md` 保留，只负责资产领域的取数与校验失败处理，`domain.md` 中写明这一分工。
-- 原 `philosophy-constitution.md` 中的通用价值观，复制到私有仓库的 `principles/constitution.md`，标注为"借用基线"。资产领域特有的部分，复制到 `principles/domains/assets.md`。Skill 中保留原文件，作为方法参考。
-- 脚本：`validate_ledger.py`、`validate_template.py`、`validate_fixture.py` 迁入 `scripts/assets/`，行为不变，只改路径。`privacy_scan.py` 提升为 Skill 级脚本。`validate_skill.py` 中的结构检查并入 `check_skill.py`，资产领域特有的关键词检查迁为 `scripts/assets/validate_references.py`。
-- 其他文件：`assets/finance-os-template.xlsx` 改名为 `domains/assets/ledger-template.xlsx`；`examples/` 下三个文件迁入 `tests/assets/`；原 `agents/openai.yaml` 并入新的 `agents/openai.yaml`；`README.md`、`CHANGELOG.md`、`LICENSE` 不迁入，Skill 仓库重写自己的；源目录根下重复的 `assets_*.xlsx`、`references_*.md` 丢弃。
-- `contract.md` 文件头含 `version: 1`，正文用 10.2 的形态词汇描述五张表。
+- Retain the 16 method documents under `references/` and the five-sheet ledger structure unchanged; adjust only paths and entry points. Headers are in row 4. Do not consolidate CNY / USD / HKD. Do not add ledger columns.
+- Provenance and corrections: record provenance in `NOTES`, using the historical localized formats `\u6765\u6e90\uff1a<_raw filename>` or `\u6765\u6e90\uff1a\u624b\u52a8` ("Source: <_raw filename>" or "Source: Manual"). Correct `04 Investment Flow` by appending a reversal row (negated amount), with `NOTES` containing `\u66f4\u6b63\uff1a\u7b2c N \u884c\uff0c\u539f\u56e0` ("Correction: row N, reason"), then append the correct record. Write both conventions into `contract.md`.
+- Move the former `SKILL.md` routing and 17 operating rules to `domains/assets/domain.md`. General triage tiers follow `core/triage.md`; retain `references/reasoning-protocol.md` only for assets-specific acquisition and validation failures. State this division in `domain.md`.
+- Copy general values from the former `philosophy-constitution.md` into the private repository's `principles/constitution.md`, labeled "borrowed baseline." Copy assets-specific parts into `principles/domains/assets.md`. Keep the original file in the skill as a method reference.
+- Scripts: move `validate_ledger.py`, `validate_template.py`, and `validate_fixture.py` into `scripts/assets/`, preserving behavior and changing only paths. Promote `privacy_scan.py` to a skill-level script. Merge structural checks from `validate_skill.py` into `check_skill.py`; move assets-specific keyword checks to `scripts/assets/validate_references.py`.
+- Other files: rename `assets/finance-os-template.xlsx` to `domains/assets/ledger-template.xlsx`; move the three files under `examples/` into `tests/assets/`; merge the former `agents/openai.yaml` into the new `agents/openai.yaml`. Do not migrate `README.md`, `CHANGELOG.md`, or `LICENSE`; write the skill repository's own versions. Discard duplicate `assets_*.xlsx` and `references_*.md` files at the source root.
+- Include `version: 1` in `contract.md` frontmatter and describe the five sheets using the shape vocabulary in 10.2.
 
-## 12. 校验
+## 12. Validation
 
-- `check_skill.py`：检查 Skill 内的相对链接全部可达；每个 `domains/<id>/` 都包含 `domain.md` 和 `contract.md`；`templates/` 下的模板齐全。
-- `check_life.py <私有仓库路径>`：检查 `manifest.yaml` 的结构；每个 `active` 领域都有对应的原则文件和摘要文件，且 `contract_version` 与 Skill 中契约的 `version` 一致；所有日志和原则文件的文件头字段齐全、取值合法；文件名符合 `YYYY-MM-DD-英文描述.md`；`review` 指向的决策确实存在。
-- `privacy_scan.py`：Skill 仓库中不得出现真实金额、账号、私有链接或私有仓库的内容。
-- 资产账本校验沿用 finance-os 的脚本。账本可从 Drive 导出 xlsx 后在本地运行；网页版 ChatGPT 中由 AI 按 `contract.md` 的规则人工核对。
+- `check_skill.py`: ensure all relative links within the skill resolve; every `domains/<id>/` contains `domain.md` and `contract.md`; all templates under `templates/` exist.
+- `check_life.py <private-repository-path>`: validate `manifest.yaml` structure; each `active` domain has matching principles and summary files, and `contract_version` matches the skill contract's `version`; all journal and principle frontmatter fields are complete and valid; filenames match `YYYY-MM-DD-english-description.md`; every decision referenced by a `review` exists.
+- `privacy_scan.py`: the skill repository must contain no real amounts, account numbers, private links, or private-repository content.
+- Retain finance-os scripts for assets-ledger validation. Export an xlsx from Drive and validate locally; in ChatGPT on the web, the AI manually checks the rules in `contract.md`.
 
-## 13. 留给实施者决定的部分
+## 13. Left to the Implementer
 
-- 各模板的具体措辞。
-- `check_life.py` 报告的输出格式。
-- `agents/openai.yaml` 的具体文案。
-- 私有仓库 `README.md` 的写法。
+- Exact template wording.
+- `check_life.py` report output format.
+- Exact text in `agents/openai.yaml`.
+- The private repository's `README.md` wording.
 
-## 14. 待实测后定的部分
+## 14. Pending Practical Testing
 
-- GitHub 连接器和 Drive 连接器在网页版 ChatGPT 中能否写入。能写入时由 AI 直接写；不能写入时，AI 输出完整的文件内容或可粘贴的行，由我提交。两种情况都不影响本设计的结构。
+- Whether the GitHub and Drive connectors in ChatGPT on the web can write. If they can, the AI writes directly; otherwise, it outputs complete files or pasteable rows for me to submit. Neither case changes this design's structure.

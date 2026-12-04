@@ -1,41 +1,41 @@
 ---
-title: 决策流程与日志
+title: Decision Flow and Journals
 ---
 
-# 决策流程与日志
+# Decision Flow and Journals
 
-## 流程
+## Flow
 
-初判 → AI 扩展 → 再判 → 质询 → 我决定 → 记录日志 → 到期复盘。
+Initial judgment -> AI expansion -> reassessment -> challenge -> my decision -> journal -> review when due.
 
-1. 初判：我先说出自己的判断和理由。
-2. AI 扩展：AI 按 [AI 职能](ai-roles.md) 补充选项、因素和已有的思维框架。
-3. 再判：我根据扩展后的信息再判断一次。
-4. 质询：AI 指出盲点，以及与既有原则或过去判断之间的矛盾。
-5. 我决定：由我做出决定。
-6. 记录日志：重要讨论结束或暂停时，AI 提议，我确认后记录。
-7. 到期复盘：决策到了复盘日期时写复盘。
+1. Initial judgment: I first state my judgment and reasons.
+2. AI expansion: AI adds options, factors, and established frameworks according to the [AI roles](ai-roles.md).
+3. Reassessment: I reconsider with the expanded information.
+4. Challenge: AI identifies blind spots and conflicts with existing principles or earlier judgments.
+5. My decision: I make the decision.
+6. Journal: when an important discussion ends or pauses, AI proposes a record and writes after my confirmation.
+7. Review when due: write a review when the decision's review date arrives.
 
-流程是讨论指引，不是每次必须完成的步骤。日志记录实际发生的判断及变化原因；未表达的初判、未发生的转折或尚未做出的决定，不事后补造。
+This flow guides discussion; it is not a mandatory checklist for every session. Journals record judgments that actually occurred and reasons for change. Do not reconstruct an unstated initial judgment, a turning point that never happened, or a decision not yet made.
 
-## 日志的三种类型
+## Three Journal Types
 
-重要讨论结束或暂停时，AI 按主要目的提议简短草稿，我确认后保存。同一讨论同时有重要的认识变化和实际决定时，可分两条记录并链接，各自只写不同的内容：
+When an important discussion ends or pauses, AI proposes a short draft based on its main purpose and saves it after my confirmation. If a discussion includes both a significant change in understanding and an actual decision, create two linked records containing only their distinct content:
 
-| 类型 | 何时用 | 内容 | 模板 |
+| Type | When to use | Content | Template |
 |---|---|---|---|
-| `decision` 决策 | 已做选择，包括改我的参数（如定投金额） | 背景、思考、决定、后续（预期与复盘日期） | [decision.md](../templates/decision.md) |
-| `insight` 洞见 | 已确认的认识变化、值得保留的反思或未决问题 | 前后判断、触发与依据、当前状态、后续 | [insight.md](../templates/insight.md) |
-| `review` 复盘 | 对照原决策检查实际结果 | 背景、结果与分析、收获、后续 | [review.md](../templates/review.md) |
+| `decision` Decision | A choice made, including changes to my parameters such as recurring investment amounts | Background, thinking, decision, follow-up with expectations and review date | [decision.md](../templates/decision.md) |
+| `insight` Insight | A confirmed change in understanding, reflection worth retaining, or an unresolved question | Earlier and current judgments, triggers and evidence, current state, follow-up | [insight.md](../templates/insight.md) |
+| `review` Review | Actual results checked against the original decision | Background, results and analysis, learning, follow-up | [review.md](../templates/review.md) |
 
-闲聊不记录。日志不按领域分文件夹，领域写在文件头的 `domains` 字段里。
+Do not record casual chat. Journals are not grouped into domain folders; put domains in the frontmatter's `domains` field.
 
-## 记录与总结
+## Recording and Summarizing
 
-- 日志保存当时的判断，摘要说明当前情况，原则保存已采纳的做法；三者不重复整篇内容。
-- 各节用简短要点，原话默认不存。区分我的判断、AI 的意见和事实来源，保留我接受或拒绝的内容及变化原因；未表态不算认可。
-- 新洞见用 `insight_state` 区分 `open`（未决）、`reflection`（阶段性反思，未确认立场改变）、`confirmed_change`（本人明确确认改变）。`status: final` 只表示批准保存。旧记录不必迁移；缺少 `insight_state` 时只按原文理解，不把 `final` 或 AI 推断当作确认变化的证据。
-- 重要变化写清此前立场、新立场、何时改变、触发信息、为何接受或拒绝、当时置信度（含未知），并关联相关决定和复盘。区分事实判断、价值或标准、情境及行动选择，可有多项同时变化；改了行动不等于观点或原则变了。
-- 后续进展和事实更正另写带日期的关联记录；只允许更新原决策的复盘状态，不改其历史判断。文件头 `links` 使用从个人记录根目录出发的路径列表；复盘的 `reviews` 指向至少一条决策，同样从根目录出发。外部证据的出处写在正文，不用外链填充关联字段。
-- 确认保存日志后，仅在当前状态变化时更新摘要的相关内容、来源链接和日期。已有领域摘要承载该领域问题，overview 只保留跨领域或尚未建账的问题及导航，不另建入口。
-- 原则仅在我明确采纳或修订时更新，按 [原则生命周期](principle-lifecycle.md) 执行。保存日志不要求同时修改摘要或原则。
+- Journals preserve judgments at the time, summaries describe the present, and principles preserve adopted practices. Do not duplicate entire records across them.
+- Use brief bullet points in each section. Do not retain verbatim remarks by default. Distinguish my judgments, AI opinions, and factual sources. Preserve what I accepted or rejected and reasons for change; silence is not agreement.
+- Use `insight_state` for new insights: `open` (unresolved), `reflection` (interim reflection without a confirmed change of position), or `confirmed_change` (a change I explicitly confirm). `status: final` means only that saving was approved. Older records need no migration. Without `insight_state`, interpret only their wording; neither `final` nor AI inference establishes a confirmed change.
+- For important changes, state the earlier and new positions, when the change occurred, triggering information, reasons for acceptance or rejection, and confidence at the time, including unknown confidence. Link related decisions and reviews. Distinguish factual judgments, values or standards, circumstances, and actions; several may change together. A changed action does not itself mean a changed view or principle.
+- Record later developments and factual corrections as separate dated, linked records. Only the original decision's review status may be updated; do not rewrite its historical judgment. Frontmatter `links` is a list of paths from the personal records root. A review's `reviews` points to at least one decision, also from that root. Cite external evidence in the body, rather than filling relationship fields with external URLs.
+- After a journal is confirmed and saved, update relevant summary content, source links, and dates only when the current state changes. Existing domain summaries hold domain questions. The overview holds only navigation and cross-domain questions or questions without an active domain; do not create another entry point.
+- Update principles only when I explicitly adopt or revise them, following the [principle lifecycle](principle-lifecycle.md). Saving a journal does not require simultaneous changes to summaries or principles.

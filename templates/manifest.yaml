@@ -1,11 +1,11 @@
-# 私有仓库清单：唯一的配置入口。领域只在这里定义一次。
+# Private repository manifest: the single configuration entry point. Define domains here only.
 version: 1
-drive_root: examined-life          # Drive 中的顶层文件夹名，下面的路径都相对于它
+drive_root: examined-life          # Top-level Drive folder; paths below are relative to it
 domains:
   - id: assets
-    title: 资产
+    title: Assets
     status: active                 # active | planned
-    contract_version: 2            # 对应 Skill 中 domains/assets/contract.md 文件头的 version
+    contract_version: 2            # Matches version in Skill domains/assets/contract.md frontmatter
     drive:
       records: assets
       raw: _raw/assets
@@ -14,8 +14,8 @@ domains:
         kind: sheets               # sheets | markdown
         file: assets-ledger
   - id: health
-    title: 健康
+    title: Health
     status: planned
   - id: career
-    title: 教育与职业
+    title: Education and Career
     status: planned

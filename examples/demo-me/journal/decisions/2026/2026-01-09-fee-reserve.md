@@ -1,6 +1,6 @@
 ---
 type: decision
-title: 为已知年费单独预留（虚构）
+title: Set Aside the Known Annual Fee (Fictional)
 date: "2026-01-09"
 domains: [assets]
 status: reviewed
@@ -10,9 +10,9 @@ links:
   - principles/domains/assets.md
 ---
 
-# 为已知年费单独预留（虚构）
+# Set Aside the Known Annual Fee (Fictional)
 
-截至决定当天，只知道[模拟通知](../../../evidence/annual-fee.md)上的本期年费为 120 预算单位，预计七月初到期。
+On the decision date, the [simulated notice](../../../evidence/annual-fee.md) was the only evidence for this term's 120-unit fee and its early July due date.
 
-- **决定：** 继续参加活动，在一月至六月每月预留 20 预算单位；这是预算行动，不是新价值原则。
-- **当时预期：** 若六次预留完成且费用不变，到期可用这笔预留全额支付。七月以实际记录复盘。
+- **Decision:** Keep attending and reserve 20 budget units per month from January through June. This is a budgeting action, not a new personal principle.
+- **Expectation at the time:** If all six contributions are made and the fee does not change, the reserve will cover it in full. Check what happened in July.

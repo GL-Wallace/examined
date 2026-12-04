@@ -1,6 +1,6 @@
 ---
 type: insight
-title: 月末余额不全是可自由支配资金（虚构）
+title: Not All Month-End Surplus Is Discretionary (Fictional)
 date: "2026-01-08"
 domains: [assets]
 status: final
@@ -9,9 +9,9 @@ links:
   - principles/domains/assets.md
 ---
 
-# 月末余额不全是可自由支配资金（虚构）
+# Not All Month-End Surplus Is Discretionary (Fictional)
 
-- **此前判断：** 扣除每月固定支出后，月末余额都可以自由支配。原先有多大把握未记录。
-- **触发：** 2026-01-08 看到了[模拟续费通知](../../../evidence/annual-fee.md)，确认月度清单漏掉一笔已知年费。
-- **新判断：** 我确认改变的是计算口径和用于判断可支配金额的标准：已知非月度支出也应纳入。对本期确有这笔开支的把握较高；对以后费率没有把握。
-- **未改变的取舍：** 在仍能承担时，我依然愿意为工坊活动付费。尚未决定怎么预留。
+- **Prior judgment:** After paying fixed monthly costs, the entire month-end surplus was available to spend. My confidence in that judgment was not recorded.
+- **Trigger:** On 2026-01-08, a [simulated renewal notice](../../../evidence/annual-fee.md) showed that the monthly list omitted a known annual fee.
+- **Revised judgment:** I changed what counts as discretionary: known nonmonthly expenses belong in the calculation. I'm fairly confident about this term's expense and uncertain about future rates.
+- **Unchanged priority:** I'm still willing to pay for the workshop while I can afford it. I haven't decided how to set aside the funds.

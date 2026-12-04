@@ -1,33 +1,33 @@
 ---
-title: "{{domain_title}}领域入口"
+title: "{{domain_title}} Domain Entry"
 domains: ["{{domain_id}}"]
 ---
 
-# {{domain_title}}领域入口
+# {{domain_title}} Domain Entry
 
-新建领域时，把本目录复制到 Skill 的 `domains/{{domain_id}}/`，并在私有仓库的 `manifest.yaml` 中登记同一个领域 id。
+To create a domain, copy this directory into the Skill's `domains/{{domain_id}}/` and register the same domain ID in the private repository's `manifest.yaml`.
 
-## 路由
+## Routing
 
-（什么样的问题进入本领域，分别读取哪些文件。）
+(Which questions belong to this domain, and which files to read for each.)
 
-## 加载规则
+## Loading Rules
 
-通用的分诊档位以 Skill 的分诊规则为准。本节只写本领域在各档位下额外加载的内容：
+Use the Skill's general triage levels. This section lists only this domain's additional content at each level:
 
-| 档位 | 加载内容 |
+| Level | Load |
 |---|---|
-| 简答 | 本领域摘要 |
-| 标准 | 加上本领域原则和记录 |
-| 完整 | 加上相关的历史日志；需要核对时读原件 |
+| Brief | Domain summary |
+| Standard | Also load domain principles and records |
+| Full | Also load relevant historical journals; read originals when verification is needed |
 
-## 操作规则
+## Operating Rules
 
-1. （本领域特有的操作规则。）
+1. (Domain-specific operating rules.)
 
-## 必备部分
+## Required Components
 
-- 本文件：领域入口。
-- `contract.md`：数据契约，文件头带 `version`。
-- 私有仓库 `manifest.yaml` 中的清单条目。
-- 私有仓库中的原则文件 `principles/domains/{{domain_id}}.md` 与摘要文件 `summaries/{{domain_id}}.md`。
+- This file: domain entry point.
+- `contract.md`: data contract with frontmatter `version`.
+- Manifest entry in the private repository's `manifest.yaml`.
+- Principles file `principles/domains/{{domain_id}}.md` and summary `summaries/{{domain_id}}.md` in the private repository.

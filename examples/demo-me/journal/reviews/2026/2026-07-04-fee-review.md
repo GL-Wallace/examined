@@ -1,6 +1,6 @@
 ---
 type: review
-title: 检查本期预留是否覆盖付款（虚构）
+title: Check Whether the Reserve Covered the Payment (Fictional)
 date: "2026-07-04"
 domains: [assets]
 status: final
@@ -9,8 +9,8 @@ links:
 reviews: journal/decisions/2026/2026-01-09-fee-reserve.md
 ---
 
-# 检查本期预留是否覆盖付款（虚构）
+# Check Whether the Reserve Covered the Payment (Fictional)
 
-- **实际结果：** 我确认完成六次各 20 单位的预留（虚构本人陈述）；[模拟付款回执](../../../evidence/annual-fee.md)显示本期实付 120。两者支持本期金额足以覆盖付款。
-- **回看原决定：** 一月的依据是当时已知的应付金额与日期。七月结果与预期一致，但不能证明这种分期是最好的办法，也不保证未来费率或预留能力不变。
-- **后续：** 继续按已知非月度费用做本期预算。下一期先核实金额，不把 120 当成未来承诺；未新增个人原则。
+- **Actual outcome:** I made all six 20-unit contributions (fictional self-report). The [simulated receipt](../../../evidence/annual-fee.md) records a payment of 120 units. Together they support the conclusion that the reserve covered this payment.
+- **Revisit the original decision:** The January decision used the amount and due date known at the time. The July outcome matched the expectation, but it does not prove the method was best or that future fees and saving capacity will be unchanged.
+- **Next step:** Keep known nonmonthly expenses in the budget and verify the next fee before using it in the calculation. The 120-unit figure is not a future commitment. No new personal principle was adopted.

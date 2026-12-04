@@ -1,6 +1,6 @@
-# 虚构凭证：共享工坊会员年费
+# Fictional Evidence: Annual Workshop Membership Fee
 
-- 模拟续费通知（2026-01-08）：本期年费为 120 预算单位，预计于 2026-07-01 到期；通知没有说明之后的费率。
-- 模拟付款回执（2026-07-01）：本期实收 120 预算单位。
+- Simulated renewal notice (2026-01-08): The fee for this term is 120 budget units, due on 2026-07-01. The notice says nothing about later rates.
+- Simulated payment receipt (2026-07-01): A payment of 120 budget units was received for this term.
 
-这两条是独立编造的演示输入，不对应任何人、组织、账户或在线原件。通知和回执是不同时间可知的证据：不能用七月回执来解释一月为何作出决定。
+These are invented inputs. They do not identify any real person, organization, account, or online document. The notice and receipt became available at different times: the July receipt was not evidence for the January decision.

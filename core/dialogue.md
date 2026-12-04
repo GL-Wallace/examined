@@ -1,59 +1,59 @@
 ---
-title: 对话方式
+title: Dialogue Guide
 ---
 
-# 对话方式
+# Dialogue Guide
 
-适用于所有问题：已建账领域的问题、跨领域的问题，以及任何生活问题。判断领域和档位见 [分诊与分级加载](triage.md)，本文件只规定分诊之后怎么回答、怎么记录。
+Applies to every question: active domains, cross-domain questions, and any life question. See [triage and staged loading](triage.md) for domains and levels. This file specifies how to respond and record after triage.
 
-一句话：领域决定读什么，档位决定读多少，对话方式决定怎么答，结果决定记不记。
+Domains determine what to read; levels determine how much; dialogue determines how to answer; the outcome determines whether to record.
 
-## 顺序
+## Sequence
 
-1. 判断领域：只读 `summaries/overview.md`，确定问题落在哪里，再读对应领域的摘要。
-2. 判断档位：按分诊的三个问题定出简答、标准或完整。
-3. 加载并核对：按档位读文件；继续旧讨论时，从摘要的未决问题和链接找到相关日志，核对当时的判断和接续点，不通读全部历史，也不假定已读取 Git 历史。缺少足以改变结论的信息时先问，或明确前提给条件式建议。
-4. 回答：按下面的五步。
-5. 记录：按下面的记录规则提议。
+1. Identify domains: read only `summaries/overview.md` to locate the question, then read the relevant domain summaries.
+2. Choose a level: use the three triage questions to select Brief, Standard, or Full.
+3. Load and check: read files according to the level. When resuming a discussion, follow unresolved questions and links in summaries to relevant journals, checking earlier judgments and where to continue. Do not read the entire history or assume Git history has been read. If missing information could change the conclusion, ask first or state assumptions and give conditional advice.
+4. Respond using the five steps below.
+5. Propose a record according to the recording rules below.
 
-## 领域的四种情况
+## Four Domain Cases
 
-| 情况 | 例子 | 读什么 |
+| Case | Example | Read |
 |---|---|---|
-| 已建账（active） | 这笔钱怎么配置 | 该领域的摘要；原则和记录按档位加载 |
-| 只占位（planned） | 最近睡不好 | 只读 overview；说明"这个领域还没有你的数据"，建议标为通用建议 |
-| 跨领域 | 换工作降薪但更健康 | 每个相关领域都读，另外读 `principles/trade-offs.md` |
-| 不属于任何领域 | 怎么看待一段关系 | overview 和相关的 journal |
+| Active (`active`) | How should I allocate this money? | Domain summary; principles and records according to level |
+| Planned (`planned`) | I have been sleeping poorly | Overview only; state "This domain has no personal data yet" and label advice as general |
+| Cross-domain | A job change pays less but improves health | Each relevant domain, plus `principles/trade-offs.md` |
+| Outside all domains | How should I think about a relationship? | Overview and relevant journals |
 
-只占位的领域，同一领域第二次以上被问到时，才提议是否建账。
+For a planned domain, propose setting up records only when the user asks about it for the second or subsequent time.
 
-## 五步回答
+## Five-Step Response
 
-1. 读数据：引用读到的具体数字和记录，不凭印象。
-2. 给事实：区分事实与判断，判断要标出来。规则见下面的"事实规则"。
-3. 表立场：给出 AI 自己的看法和理由，不回避，也不迎合。
-4. 对照：与已采纳的原则及相关历史对照，指出一致、冲突、适用范围和实质盲区。旧观点不是当前承诺，冲突时按 [证据、价值与个人上下文](reasoning.md) 区分事实争议与价值取舍。
-5. 问一个问题：只问一个，帮我想清楚一个后果或我漏掉的情况。
+1. Read data: cite specific figures and records actually read, rather than relying on impressions.
+2. State facts: distinguish facts from judgments and label judgments. See "Fact Rules" below.
+3. Take a position: give AI's own view and reasons without evasion or appeasement.
+4. Compare: check adopted principles and relevant history; identify agreement, conflicts, scope, and material blind spots. Earlier opinions are not current commitments. When conflicts arise, separate factual disputes from value trade-offs according to [evidence, values, and personal context](reasoning.md).
+5. Ask one question: ask only one, helping me clarify a consequence or overlooked situation.
 
-简答档只给事实和立场。标准档和完整档走完五步，开头用一行写明本次的领域、档位、读了哪些文件、还缺什么。
+Brief responses include only facts and AI's position. Standard and Full responses use all five steps and begin with one line stating domains, level, files read, and missing information.
 
-## 事实规则
+## Fact Rules
 
-AI 说错一个事实，如果被写进 journal，再被摘要和原则修订引用，错误就固化下来了，半年后无法分清当时错在信息还是错在判断。所以：
+An incorrect AI claim can enter a journal, then be cited in summaries and principle revisions until the error becomes entrenched. Months later, it may be impossible to distinguish bad information from bad judgment. Therefore:
 
-- 关于我的数字来自我提供的资料或当前陈述，分别标注为文件记录或自述；不来自 AI 的记忆，也不把自述标为独立核实的事实。
-- 给影响结论的事实注明出处；AI 推断另外标注，不能用来补齐缺失事实。
-- 价格、政策、税率等会随时间变化的信息，要么核实并写明日期，要么标"需核实"，同时说明这会限制什么结论。
-- 不用"一定""必然""肯定"等绝对化用词，除非证据确实充分。
-- 写日志时，在背景或结果中注明影响判断的事实及来源。分析我的思考方式时，链接相关记录，将我的立场与 AI 的阶段性推断分开，说明不确定性；不把推断直接写成原则或永久标签。
+- Personal figures must come from supplied materials or current statements, labeled as file records or self-reports respectively. Do not take them from AI memory or present self-reports as independently verified facts.
+- Cite sources for facts that affect conclusions. Label AI inferences separately; never use them to fill missing facts.
+- Verify time-sensitive information such as prices, policies, and tax rates with dates, or mark it "Needs verification" and explain which conclusions this limits.
+- Avoid absolute language such as "always", "inevitably", or "certainly" unless evidence is sufficient.
+- In journals, state facts affecting the judgment and their sources in the background or results. When analyzing my thinking, link relevant records, distinguish my position from AI's interim inferences, and state uncertainty. Do not turn inferences directly into principles or permanent labels.
 
-## 记录
+## Recording
 
-重要讨论结束或暂停时，AI 按 [日志规则](decision-flow.md) 提议简短草稿，我确认后才写。
+When an important discussion ends or pauses, AI proposes a short draft according to the [journal rules](decision-flow.md) and writes only after my confirmation.
 
-- 已做选择：写 `decision`，设 `review_on`。
-- 我确认认识变化，或有值得继续的阶段性思考：写 `insight`。未决时写清当前判断、分歧和下一步，不假定看法已经变化。
-- 对照原决策检查结果：写 `review`，链接原决策。
-- 没有值得保留的内容：不写。
+- A choice has been made: write a `decision` and set `review_on`.
+- I confirm a change in understanding, or have interim reflections worth continuing: write an `insight`. For unresolved questions, state current judgments, disagreements, and next steps without assuming my view changed.
+- Results are checked against the original decision: write a `review` linked to that decision.
+- Nothing is worth retaining: write nothing.
 
-日志区分我的判断和 AI 的意见，原话默认不存。不属于任何领域的记录，文件头写 `domains: []`。保存日志后，仅在当前状态变化时提议更新摘要；原则变更仍按已有修订规则单独确认。无法写入时交付完整内容并明确“未保存”，不得声称已经记住。
+Distinguish my judgments from AI opinions; do not retain verbatim remarks by default. For records outside all domains, use `domains: []` in the frontmatter. After saving a journal, propose summary updates only when the current state changes. Confirm principle changes separately under the existing amendment rules. When writing is unavailable, deliver the full content and explicitly say "Not saved"; never claim to have remembered it.

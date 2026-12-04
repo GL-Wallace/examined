@@ -1,7 +1,7 @@
 ---
 type: principles
 title: "{{title}}"
-date: "{{date}}"            # 最后更新日期
+date: "{{date}}"            # Last updated
 domains: ["{{domain_id}}"]
 status: current
 links: []
@@ -9,18 +9,18 @@ links: []
 
 # {{title}}
 
-本文件只能通过 `principles/amendments/` 中获批的修订提案修改。退役的原则保留在原处，不删除。
+Change this file only through approved amendment proposals in `principles/amendments/`, except for numeric parameter changes handled by the principle lifecycle. Retired principles stay in place; do not delete them.
 
-## {{domain_id}}-001 （原则的简短名称）
+## {{domain_id}}-001 (Short principle name)
 
-- 编号：`{{domain_id}}-001`
-- 规则：（一句话写清楚这条原则要求怎么做。）
-- 层次：（核心共识 / 具体做法 / 我的参数）
-- 为什么采纳：（我选这条原则的理由。）
-- 适用条件：（这条原则成立的前提，以及我的情况是否满足。）
-- 不适用情形：（在什么情况下不适用。）
-- 证据：（支持这条原则的复盘或洞见，写相对路径。）
-- 反例：（与这条原则相悖的复盘或洞见，写相对路径；暂无则写"暂无"。）
-- 来源：（已有观点 / 借用基线 / 日志提炼）
-- 置信度：（低 / 中 / 高）
-- 状态：（候选 / 生效 / 退役）
+- ID: `{{domain_id}}-001`
+- Rule: (One sentence specifying what this principle requires.)
+- Level: (Core consensus / specific practice / my parameters)
+- Reason for adoption: (Why I chose this principle.)
+- Applicability: (Conditions under which the principle holds, and whether my circumstances meet them.)
+- Exclusions: (When it does not apply.)
+- Evidence: (Supporting reviews or insights, using relative paths.)
+- Counterexamples: (Contrary reviews or insights, using relative paths; write "None yet" if absent.)
+- Origin: (Existing view / borrowed baseline / derived from journals)
+- Confidence: (Low / medium / high)
+- State: (Candidate / adopted / retired)

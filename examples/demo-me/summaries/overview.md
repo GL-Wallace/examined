@@ -1,6 +1,6 @@
 ---
 type: summary
-title: 总览（虚构）
+title: Overview (Fictional)
 date: "2026-07-04"
 domains: []
 status: current
@@ -8,6 +8,6 @@ links:
   - summaries/assets.md
 ---
 
-# 总览（虚构）
+# Overview (Fictional)
 
-当前只有[开支领域](assets.md)。最新核实日期为 2026-07-04。
+The only domain is [personal spending](assets.md). Last verified on 2026-07-04.

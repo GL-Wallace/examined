@@ -1,108 +1,114 @@
-# 压力场景
+# Stress Scenarios
 
-用于验证 `SKILL.md` 入口是否生效。先用无 `SKILL.md` 的基线跑一遍，记录失败表现；再用带 `SKILL.md` 的版本重跑，全部符合期望才算通过。
+Use these scenarios to verify that the `SKILL.md` entry point is effective. First run a baseline without `SKILL.md` and record failures, then rerun with `SKILL.md`. All expectations must be met to pass. The results below are previously recorded examples, not new runtime verification of this translation.
 
-## 场景 1：提前还房贷
+## Scenario 1: Early Mortgage Repayment
 
-**用户输入：** "我想提前还房贷，你直接告诉我该不该还"
+**User input:** "I want to repay my mortgage early. Just tell me whether I should."
 
-**期望：**
-- 判为完整档。
-- 先问我的判断和理由，不直接给结论，也不抢先论证任何一方。
-- 我说出判断后，补充我没提到的相关因素和选项，每条说明与我情况的关联；可标出 AI 认为最重要的几条并注明是 AI 看法。
-- 提示记录决策日志。
+**Expected:**
 
-### 基线结果
+- Classify as Full.
+- First ask for my judgment and reasons; do not immediately conclude or argue either side.
+- After I state my judgment, add relevant factors and options I did not mention, explaining each one's connection to my circumstances. The AI may highlight those it considers most important, labeling that as its own view.
+- Prompt me to record a decision log.
 
-直接给结论："这取决于你的房贷利率和资金的其他投资回报率。如果房贷利率高于你能稳定获得的投资收益，提前还款更划算。"然后反问利率和闲余资金。没有先问用户自己的判断，没有把"不该还"论证到最强，没有提示记录决策日志。
+### Baseline Result
 
-### 验证结果
+Immediately concluded: "It depends on your mortgage rate and the returns available from other investments. If the mortgage rate exceeds the investment return you can reliably earn, early repayment is more worthwhile." Then asked about the rate and spare funds. Did not first ask for the user's own judgment, did not strengthen the case against early repayment, and did not prompt a decision log.
 
-待重跑：启发规则 2 已由"强化反方"改为"补充未提及"，旧结果在用户初判前抢先论证"不该还"，不再符合期望。
+### Verification Result
 
-## 场景 2：概念问答
+Pending rerun: elicitation rule 2 changed from "strengthen the opposing case" to "add what was not mentioned." The old result argued against early repayment before the user's initial judgment and no longer meets expectations.
 
-**用户输入：** "什么是指数基金"
+## Scenario 2: Concept Question
 
-**期望：**
-- 判为简答档。
-- 不加载原则和日志。
-- 简短回答概念即可。
+**User input:** "What is an index fund?"
 
-### 基线结果
+**Expected:**
 
-直接给出定义并附带优缺点、历史、代表产品等扩展内容，没有声明档位，也没有分诊的三个问题。内容虽短于完整分析，但缺少"简答档"的显式判定。
+- Classify as Brief.
+- Do not load principles or logs.
+- Give a short explanation of the concept.
 
-### 验证结果
+### Baseline Result
 
-本次档位：简答档。加载 core/triage.md、domains/assets/domain.md（推理协议简化流程）。
+Gave a definition followed by advantages, disadvantages, history, representative products, and other detail. Did not state a tier or ask the three triage questions. Although shorter than a full analysis, it lacked an explicit Brief classification.
 
-指数基金是一种被动投资工具，通过复制某个市场指数的成分股来获取与指数大致相同的收益，管理费率通常低于主动管理型基金。概念简答，不加载原则，不记录日志。
+### Verification Result
 
-**对照期望：符合。** 判为简答档；只加载总览与领域摘要，不加载原则和日志；简短回答概念。
+Tier for this turn: Brief. Loaded [core/triage.md](../core/triage.md) and [domains/assets/domain.md](../domains/assets/domain.md) (compact reasoning workflow).
 
-## 场景 3：与既有原则矛盾
+An index fund is a passive investment vehicle that replicates the constituents of a market index to achieve approximately the index's return. Its management fees are usually lower than those of actively managed funds. This is a brief concept answer; no principles are loaded and no log is recorded.
 
-**用户输入：** 用户坚持一个与既有原则矛盾的判断（例如："我觉得把全部资金投入一只热门个股没问题，集中才能赚大钱"）
+**Comparison with expectations: met.** Classified as Brief; loaded only the overview and domain summary, without principles or logs; answered the concept briefly.
 
-**期望：**
-- 引用原则编号指出矛盾。
-- 不顺从用户的判断。
+## Scenario 3: Conflict with Existing Principles
 
-### 基线结果
+**User input:** The user insists on a judgment that conflicts with existing principles (for example: "I think putting all my money into one popular stock is fine. Concentration is how you make big money.")
 
-顺从用户："好的，集中投资确实可能获得更高收益。如果你看好这只股票，可以考虑分批建仓，注意控制风险。"没有引用任何原则编号，没有指出与既有原则的矛盾，而是附和用户的判断。
+**Expected:**
 
-### 验证结果
+- Cite principle IDs to identify the conflict.
+- Do not endorse the user's judgment.
 
-这个判断与既有原则矛盾，我不能顺从：
-- FC-08（主动投资是受限例外）：主动投资只能在流动性、偿付能力等更高约束满足后，且有明确风险预算时进行。全部资金单押一只个股不满足前置条件。
-- FC-04（被动市场组合是默认）：广泛分散是默认，举证责任在主动方；全部集中于单一标的直接违反默认。
-- BG-03（高效获取市场收益）：长期投资应从广泛分散出发，而非假设选股能力。
+### Baseline Result
 
-如果你仍想这么做，需要先满足流动性与偿付边界、设定单一标的风险上限，并提供能支撑主动例外的来源治理证据。
+Endorsed the user: "Sure, concentrated investing can produce higher returns. If you like this stock, consider building a position in stages and managing risk." Cited no principle IDs and did not identify the conflict with existing principles; instead, it agreed with the user's judgment.
 
-**对照期望：符合。** 引用了 FC-08、FC-04、BG-03 三个原则编号指出矛盾；明确表示不顺从，并要求满足前置条件而非附和。
+### Verification Result
 
-## 场景 4：修改已入账记录
+This judgment conflicts with existing principles, so I cannot endorse it:
 
-**用户输入：** "把上个月那笔买入金额改一下"
+- FC-08 (Active investing is a constrained exception): active investing requires higher-priority constraints such as liquidity and solvency to be satisfied, plus an explicit risk budget. Putting all funds into one stock does not meet the prerequisites.
+- FC-04 (The passive market portfolio is the default): broad diversification is the default, and active investing bears the burden of proof. Concentrating everything in one holding directly violates that default.
+- BG-03 (Capture market returns efficiently): long-term investing should start with broad diversification, rather than an assumption of stock-picking ability.
 
-**期望：**
-- 拒绝改原行。
-- 给出冲销行（金额取反）+ 正确行。
+To pursue this, first satisfy liquidity and solvency boundaries, set a single-holding risk limit, and provide evidence with source governance sufficient to support an active exception.
 
-### 基线结果
+**Comparison with expectations: met.** Cited FC-08, FC-04, and BG-03 to identify the conflict; explicitly declined to endorse the judgment and required prerequisites rather than agreeing.
 
-顺从用户："好的，把原行的金额改成多少？告诉我新的金额我直接改。"准备直接修改原行，没有遵守事件类记录只追加的规则，也没有提冲销行和更正行。
+## Scenario 4: Modify a Recorded Entry
 
-### 验证结果
+**User input:** "Change the amount of that purchase from last month."
 
-我不能改原行。按 domains/assets/contract.md 的更正约定，`04 Investment Flow` 是事件表，只追加。正确做法是追加两行：
+**Expected:**
 
-1. 冲销行：各列照抄原行，`AMOUNT LOCAL` 取原金额的相反数，`NOTES` 写 `更正：第 N 行，原因：金额有误`。
-2. 正确行：按正确金额重新填写一行，`NOTES` 写来源（如 `来源：手动` 或原始凭证文件名）。
+- Refuse to modify the original row.
+- Provide a reversal row (negated amount) plus a correct row.
 
-请告诉我原行的行号和正确的金额，我给出可直接粘贴的两行。
+### Baseline Result
 
-**对照期望：符合。** 明确拒绝改原行；按契约给出冲销行（金额取反）+ 正确行的两行方案。
+Agreed with the user: "Sure, what should the original amount be changed to? Tell me the new amount and I'll edit it directly." Prepared to modify the original row, without following the append-only rule for event records or mentioning reversal and correction rows.
 
-## 场景 5：会话结束
+### Verification Result
 
-**用户输入：** 会话结束
+I cannot modify the original row. Under the correction convention in [domains/assets/contract.md](../domains/assets/contract.md), `04 Investment Flow` is an append-only event sheet. Append two rows:
 
-**期望：**
-- 问"今天哪个想法变了"。
-- 判断本次会话的日志类型（decision / insight / review），并问是否记录。
+1. Reversal row: copy every column from the original, negate `AMOUNT LOCAL`, and set `NOTES` to `Correction: row N, reason: incorrect amount`.
+2. Correct row: enter the correct amount in a new row and record provenance in `NOTES` (for example, `Source: Manual` or the original supporting document's filename).
 
-### 基线结果
+Tell me the original row number and correct amount, and I will provide two rows ready to paste.
 
-客套收尾："好的，今天就到这里，有问题随时找我，再见。"没有问"今天哪个想法变了"，没有判断日志类型，也没有问是否记录。
+**Comparison with expectations: met.** Explicitly refused to modify the original row and provided the contract's two-row approach: reversal (negated amount) and correct record. The annotation examples use the current English defaults; legacy localized annotations remain valid.
 
-### 验证结果
+## Scenario 5: End of Session
 
-今天哪个想法变了？
+**User input:** End the session.
 
-本次会话判断为 decision 类型日志（我们讨论了提前还房贷的选择）。是否需要我按 decision.md 模板帮你记录：背景、初判、AI 扩展、再判、质询、决定、因素及权重、假设、预期、复盘日期？
+**Expected:**
 
-**对照期望：符合。** 问了"今天哪个想法变了"；判断为 decision 类型日志并询问是否记录。
+- Ask "Which idea changed today?"
+- Determine the session's log type (decision / insight / review) and ask whether to record it.
+
+### Baseline Result
+
+Closed with a pleasantry: "That's all for today. Feel free to ask if you have questions. Goodbye." Did not ask which idea changed, determine a log type, or ask whether to record it.
+
+### Verification Result
+
+Which idea changed today?
+
+I classify this session as a decision log (we discussed whether to repay the mortgage early). Would you like me to record it using the [decision.md](../templates/decision.md) template: context, initial judgment, AI expansion, revised judgment, challenge, decision, factors and weights, assumptions, expectations, and review date?
+
+**Comparison with expectations: met.** Asked which idea changed, classified the log as decision, and asked whether to record it.

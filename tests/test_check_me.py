@@ -11,7 +11,7 @@ from new_me import new_me
 
 DECISION_CONTENT = """---
 type: decision
-title: 关于资产配置的一项决定
+title: An asset allocation decision
 date: "2026-01-01"
 domains: ["assets"]
 status: open
@@ -19,20 +19,20 @@ links: []
 review_on: "2026-02-01"
 ---
 
-# 关于资产配置的一项决定
+# An Asset Allocation Decision
 
-## 背景
+## Context
 
-需要决定本季度的资产配置比例。
+We need to decide this quarter's asset allocation.
 
-## 决定
+## Decision
 
-维持当前配置，不做调整。
+Keep the current allocation without changes.
 """
 
 REVIEW_CONTENT = """---
 type: review
-title: 对一项资产配置决定的复盘
+title: Review of an asset allocation decision
 date: "2026-01-15"
 domains: ["assets"]
 status: final
@@ -40,39 +40,39 @@ links: []
 reviews: "journal/decisions/2026/2026-01-01-some-decision.md"
 ---
 
-# 对一项资产配置决定的复盘
+# Review of an Asset Allocation Decision
 
-## 结果
+## Outcome
 
-实际情况与预期基本一致。
+The outcome broadly matched expectations.
 
-## 学到什么
+## Lessons
 
-维持配置是合理的选择。
+Keeping the allocation was a reasonable choice.
 """
 
 INSIGHT_CONTENT = """---
 type: insight
-title: 关于被动投资的一点认识
+title: An insight about passive investing
 date: "2026-01-01"
 domains: ["assets"]
 status: final
 links: []
 ---
 
-# 关于被动投资的一点认识
+# An Insight About Passive Investing
 
-## 原来怎么想
+## Previous View
 
-以为需要频繁调整才能获得收益。
+I thought frequent adjustments were necessary for returns.
 
-## 现在怎么想
+## Current View
 
-被动持有宽基指数更省心。
+Passively holding broad market indexes requires less attention.
 
-## 为什么变
+## Why It Changed
 
-复盘发现频繁调整并未带来超额收益。
+Review showed that frequent adjustments did not produce excess returns.
 """
 
 
@@ -93,7 +93,7 @@ def life(tmp_path: Path, skill_root: Path) -> Path:
 
 
 def set_manifest(life: Path, **overrides) -> None:
-    """修改 manifest.yaml。overrides 为顶层键覆盖；domains 需传完整列表。"""
+    """Override top-level manifest keys; supply the complete list for domains."""
     path = life / "manifest.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     for key, value in overrides.items():
@@ -102,7 +102,7 @@ def set_manifest(life: Path, **overrides) -> None:
 
 
 def set_domain_field(life: Path, domain_id: str, **overrides) -> None:
-    """修改指定领域的字段。"""
+    """Override fields for the specified domain."""
     path = life / "manifest.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     for domain in data["domains"]:
@@ -118,6 +118,22 @@ def set_domain_field(life: Path, domain_id: str, **overrides) -> None:
 
 def test_valid_life_passes(life: Path, skill_root: Path) -> None:
     assert check_me(life, skill_root) == []
+
+
+def test_unicode_personal_records_remain_valid(life: Path, skill_root: Path) -> None:
+    title = "Allocation \u8d44\u4ea7 review"
+    body = "Keep the baseline. \u4fdd\u6301\u5f53\u524d\u914d\u7f6e\u3002"
+    path = life / "journal/decisions/2026/2026-01-01-some-decision.md"
+    text = DECISION_CONTENT.replace("An asset allocation decision", title)
+    text = text.replace("Keep the current allocation without changes.", body)
+    path.write_text(text, encoding="utf-8")
+    set_domain_field(life, "assets", title="Assets \u8d44\u4ea7")
+
+    assert check_me(life, skill_root) == []
+    assert title in path.read_text(encoding="utf-8")
+    assert body in path.read_text(encoding="utf-8")
+    manifest = yaml.safe_load((life / "manifest.yaml").read_text(encoding="utf-8"))
+    assert next(d for d in manifest["domains"] if d["id"] == "assets")["title"] == "Assets \u8d44\u4ea7"
 
 
 def test_public_demo_has_valid_record_chain(skill_root: Path) -> None:
@@ -193,13 +209,13 @@ def test_missing_manifest_reported(life: Path, skill_root: Path) -> None:
 
 def test_missing_version_reported(life: Path, skill_root: Path) -> None:
     set_manifest(life, version=None)
-    # yaml 会把 None 写成 null，手动删键
+    # YAML writes None as null, so remove the key explicitly.
     path = life / "manifest.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     data.pop("version", None)
     path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("缺少 version" in p for p in probs)
+    assert any("missing version" in p for p in probs)
 
 
 def test_missing_drive_root_reported(life: Path, skill_root: Path) -> None:
@@ -208,7 +224,7 @@ def test_missing_drive_root_reported(life: Path, skill_root: Path) -> None:
     data.pop("drive_root", None)
     path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("缺少 drive_root" in p for p in probs)
+    assert any("missing drive_root" in p for p in probs)
 
 
 def test_missing_domains_reported(life: Path, skill_root: Path) -> None:
@@ -217,7 +233,7 @@ def test_missing_domains_reported(life: Path, skill_root: Path) -> None:
     data.pop("domains", None)
     path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("缺少 domains" in p for p in probs)
+    assert any("missing domains" in p for p in probs)
 
 
 def test_active_domain_missing_contract_version(life: Path, skill_root: Path) -> None:
@@ -229,7 +245,7 @@ def test_active_domain_missing_contract_version(life: Path, skill_root: Path) ->
 def test_active_domain_missing_drive(life: Path, skill_root: Path) -> None:
     set_domain_field(life, "assets", drive=None)
     probs = check_me(life, skill_root)
-    assert any("assets" in p and "缺少 drive" in p for p in probs)
+    assert any("assets" in p and "missing drive" in p for p in probs)
 
 
 def test_active_domain_missing_drive_records(life: Path, skill_root: Path) -> None:
@@ -259,13 +275,13 @@ def test_active_domain_missing_drive_raw(life: Path, skill_root: Path) -> None:
 def test_active_domain_missing_records(life: Path, skill_root: Path) -> None:
     set_domain_field(life, "assets", records=None)
     probs = check_me(life, skill_root)
-    assert any("assets" in p and "缺少 records" in p for p in probs)
+    assert any("assets" in p and "missing records" in p for p in probs)
 
 
 def test_invalid_domain_status_reported(life: Path, skill_root: Path) -> None:
     set_domain_field(life, "assets", status="bogus")
     probs = check_me(life, skill_root)
-    assert any("status 不合法" in p for p in probs)
+    assert any("invalid status" in p for p in probs)
 
 
 def test_domain_missing_id_reported(life: Path, skill_root: Path) -> None:
@@ -274,13 +290,13 @@ def test_domain_missing_id_reported(life: Path, skill_root: Path) -> None:
     data["domains"][0].pop("id", None)
     path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("缺少 id" in p for p in probs)
+    assert any("missing id" in p for p in probs)
 
 
 def test_contract_version_mismatch(life: Path, skill_root: Path) -> None:
     set_domain_field(life, "assets", contract_version=1)
     probs = check_me(life, skill_root)
-    assert "manifest.yaml: assets 的 contract_version 为 1，Skill 契约为 2" in probs
+    assert "manifest.yaml: assets has contract_version 1, but the skill contract has version 2" in probs
 
 
 def test_active_domain_missing_summary(life: Path, skill_root: Path) -> None:
@@ -301,7 +317,7 @@ def test_bad_frontmatter_reported_not_raised(life: Path, skill_root: Path) -> No
         "---\ntype: [\n", encoding="utf-8"
     )
     probs = check_me(life, skill_root)
-    assert any("文件头" in p for p in probs)
+    assert any("frontmatter" in p for p in probs)
 
 
 def test_invalid_status(life: Path, skill_root: Path) -> None:
@@ -309,7 +325,7 @@ def test_invalid_status(life: Path, skill_root: Path) -> None:
     text = path.read_text(encoding="utf-8").replace("status: final", "status: open")
     path.write_text(text, encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("status 不合法" in p for p in probs)
+    assert any("invalid status" in p for p in probs)
 
 
 def test_decision_missing_review_on(life: Path, skill_root: Path) -> None:
@@ -327,7 +343,7 @@ def test_bad_filename(life: Path, skill_root: Path) -> None:
     path.write_text(
         "---\n"
         "type: decision\n"
-        "title: 房贷决策\n"
+        "title: Mortgage decision\n"
         'date: "2026-01-01"\n'
         'domains: ["assets"]\n'
         "status: open\n"
@@ -337,7 +353,7 @@ def test_bad_filename(life: Path, skill_root: Path) -> None:
         encoding="utf-8",
     )
     probs = check_me(life, skill_root)
-    assert any("文件名不合规" in p for p in probs)
+    assert any("invalid filename" in p for p in probs)
 
 
 def test_unknown_domain_in_header(life: Path, skill_root: Path) -> None:
@@ -347,7 +363,7 @@ def test_unknown_domain_in_header(life: Path, skill_root: Path) -> None:
     )
     path.write_text(text, encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("nope" in p and "领域" in p for p in probs)
+    assert any("nope" in p and "domain" in p for p in probs)
 
 
 def test_review_points_to_missing_decision(life: Path, skill_root: Path) -> None:
@@ -358,7 +374,7 @@ def test_review_points_to_missing_decision(life: Path, skill_root: Path) -> None
     )
     path.write_text(text, encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("指向的决策不存在" in p for p in probs)
+    assert any("points to a missing decision" in p for p in probs)
 
 
 def test_review_points_to_non_decision(life: Path, skill_root: Path) -> None:
@@ -369,7 +385,7 @@ def test_review_points_to_non_decision(life: Path, skill_root: Path) -> None:
     )
     path.write_text(text, encoding="utf-8")
     probs = check_me(life, skill_root)
-    assert any("reviews" in p and "不是决策" in p for p in probs)
+    assert any("reviews" in p and "not a decision" in p for p in probs)
 
 
 def test_main_uses_env(life: Path, monkeypatch: pytest.MonkeyPatch) -> None:

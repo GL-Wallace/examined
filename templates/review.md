@@ -4,28 +4,28 @@ title: "{{title}}"
 date: "{{date}}"
 domains: []
 status: final
-links: []                   # 相关洞见等，从个人记录根目录起算
-reviews: "journal/decisions/YYYY/YYYY-MM-DD-description.md"   # 必填：从个人记录根目录起算
+links: []                   # Related insights and other records; paths from the personal records root
+reviews: "journal/decisions/YYYY/YYYY-MM-DD-description.md"   # Required: path from the personal records root
 ---
 
 # {{title}}
 
-各节用简短要点；原话默认不存。
+Use brief bullet points in each section. Do not retain verbatim remarks by default.
 
-## 背景
+## Background
 
-（复盘哪项决定及其预期，见 reviews；不重复整篇决策。）
+(The decision being reviewed and its expectations; see reviews. Do not repeat the entire decision.)
 
-## 结果与分析
+## Results and Analysis
 
-- 实际结果：（对照原预期，注明事实来源；尚不知道的结果不猜测。）
-- 假设核对：（原决策有假设时逐条注明成立、不成立或无法判断；未记录假设时不事后补造。）
-- 归因：（区分判断、偶然与外部因素，不虚构精确贡献比例；区分我的解释和 AI 的分析。评价当时的决定要用当时可知的证据，不能因为事后结果好坏就断定原判断对错。）
+- Actual results: (Compare with original expectations and cite factual sources. Do not guess unknown results.)
+- Assumption checks: (If the original decision recorded assumptions, mark each supported, unsupported, or undetermined. Do not invent assumptions after the fact.)
+- Attribution: (Distinguish judgment, chance, and external factors without inventing precise contribution percentages. Separate my explanation from AI analysis. Evaluate the original decision using evidence available at the time; the eventual outcome alone does not establish whether the judgment was right or wrong.)
 
-## 收获
+## Learning
 
-（我确认学到什么、改变了什么及原因；尚未认可的 AI 推断单独注明。重复证据的原则提炼仍遵循原则生命周期规则。）
+(What I confirm I learned or changed, and why; label unaccepted AI inferences separately. Deriving principles from repeated evidence still follows the principle lifecycle.)
 
-## 后续
+## Follow-up
 
-（下一步或仍待核实的问题；无后续时写“无”。如需调整原则，另行提议，不直接从一次结果推出原则。）
+(Next steps or questions still needing verification; write "None" if there are none. Propose principle adjustments separately rather than deriving a principle directly from one result.)

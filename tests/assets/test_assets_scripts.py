@@ -22,7 +22,7 @@ def test_asset_script_passes(skill_root, script):
 
 
 def test_validate_ledger_on_template(skill_root):
-    # finance-os 原行为：空模板没有真实快照日期，exit=1。
+    # Preserve finance-os behavior: a blank template has no real snapshot date, exit=1.
     r = run(
         skill_root,
         skill_root / "scripts/assets/validate_ledger.py",

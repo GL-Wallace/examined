@@ -43,4 +43,4 @@ def test_constitution_marked_borrowed(tmp_path: Path, skill_root: Path) -> None:
     life = tmp_path / "life"
     new_me(life, skill_root, date(2026, 10, 30))
     text = (life / "principles" / "constitution.md").read_text(encoding="utf-8")
-    assert "借用基线" in text
+    assert "borrowed baseline" in text.lower()

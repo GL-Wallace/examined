@@ -1,6 +1,6 @@
 ---
 type: summary
-title: 个人开支摘要（虚构）
+title: Personal Spending Summary (Fictional)
 date: "2026-07-04"
 domains: [assets]
 status: current
@@ -10,10 +10,10 @@ links:
   - journal/reviews/2026/2026-07-04-fee-review.md
 ---
 
-# 个人开支摘要（虚构）
+# Personal Spending Summary (Fictional)
 
-截至 2026-07-04，当前预算把已知年度费用纳入计算；下一期年费未知。
+As of 2026-07-04, the budget includes known annual expenses. The next term's fee is still unknown.
 
-- [洞见：预算口径改变](../journal/insights/2026/2026-01-08-annual-costs.md)
-- [决定：单独分期预留](../journal/decisions/2026/2026-01-09-fee-reserve.md)
-- [复盘：核对实际缴费](../journal/reviews/2026/2026-07-04-fee-review.md)
+- [Insight: revised budgeting criteria](../journal/insights/2026/2026-01-08-annual-costs.md)
+- [Decision: set aside part of the fee each month](../journal/decisions/2026/2026-01-09-fee-reserve.md)
+- [Review: check the actual payment](../journal/reviews/2026/2026-07-04-fee-review.md)

@@ -3,28 +3,28 @@ type: decision
 title: "{{title}}"
 date: "{{date}}"
 domains: []
-status: open                # open（待复盘）| reviewed（已复盘）
-links: []                   # 关联记录，从个人记录根目录起算
-review_on: "YYYY-MM-DD"     # 必填：复盘日期
+status: open                # open (awaiting review) | reviewed
+links: []                   # Related records; paths from the personal records root
+review_on: "YYYY-MM-DD"     # Required: review date
 ---
 
 # {{title}}
 
-各节用简短要点；只记录实际发生的判断，原话默认不存。
+Use brief bullet points in each section. Record only judgments that actually occurred; do not retain verbatim remarks by default.
 
-## 背景
+## Background
 
-（做什么选择，为什么现在做；关键事实及来源，时效性事实注明核实日期或“需核实”。）
+(The choice and why now; key facts and sources. Give verification dates for time-sensitive facts or mark "Needs verification".)
 
-## 思考
+## Thinking
 
-- 我的判断与理由：（实际有初判、再判时，概括差异及变化原因，不补造过程。）
-- AI 的意见：（重要补充或质询；我采纳、拒绝或保留了什么。）
+- My judgment and reasons: (If initial judgment and reassessment actually occurred, summarize differences and reasons for change; do not invent a process.)
+- AI's view: (Important additions or challenges; what I accepted, rejected, or reserved judgment on.)
 
-## 决定
+## Decision
 
-（已确认的选择及理由。与以往不同则说明是事实判断、价值或标准、情境还是行动发生变化；相关洞见用 links 关联。尚未决定时不编造决定。）
+(The confirmed choice and reasons. If different from before, identify whether factual judgment, values or standards, circumstances, or actions changed. Link related insights through links. Do not invent a decision that has not been made.)
 
-## 后续
+## Follow-up
 
-（下一步；与 review_on 对应的预期结果。相关时补充主要因素、权重和待验证假设，供复盘核对；不为填表虚构权重。）
+(Next steps and expected outcomes for review_on. Where relevant, add key factors, weights, and assumptions to check during review; never invent weights just to complete the template.)

@@ -1,95 +1,95 @@
 ---
-title: 资产领域
+title: Assets Domain
 type: domain
 domains: ["assets"]
 ---
 
-# 资产领域
+# Assets Domain
 
-本领域由 finance-os 改造而来。默认阶段是工资主导的资本积累：工作收入和人力资本是财富的主要来源。目标是保护这台收入引擎和财务韧性，把可持续的月度结余转为对生产性资产的长期持有，并跟踪从依赖劳动收入到参与金融资本的逐步转变。
+This domain was adapted from finance-os. The default stage is wage-led capital accumulation: earned income and human capital are the main sources of wealth. Protect the income engine and financial resilience, turn sustainable monthly surplus into long-term ownership of productive assets, and track the gradual transition from reliance on labor income to participation in financial capital.
 
-不追求构建或持续优化一个出色的投资组合。以约翰·博格的著作为指导思想，以博格头派方法为默认做法，巴菲特与芒格的思路只用来减少有限主动资金中的错误。
+The goal is not to build or continually optimize an exceptional portfolio. John Bogle's writings provide the guiding philosophy, and the Bogleheads approach is the default practice. Buffett and Munger's thinking is used only to reduce mistakes within a limited active allocation.
 
-两条相互独立的轴：
+Two independent axes:
 
-- 认知轴：决定能断言什么、有多大把握。不确定性保持可见，不让想做的事改写证据。
-- 决策轴：决定在这些事实下必须保护什么。生命、法律义务、偿付能力、必需的流动性、收入引擎的延续排在最前；在这些边界内，简单、低成本、广泛分散的博格策略是投资默认。
+- Epistemic: determine what can be asserted and with what confidence. Keep uncertainty visible; do not let desired actions rewrite the evidence.
+- Decision: determine what must be protected given those facts. Life, legal obligations, solvency, required liquidity, and continuity of the income engine come first. Within those boundaries, simple, low-cost, broadly diversified Bogle investing is the default.
 
-简言之：证据限定能说什么；生活与义务划出不可越过的边界；边界内默认被动策略；主动投资要额外举证。
+Evidence limits claims; life and obligations set hard boundaries; passive investing is the default within them; active investing requires additional evidence.
 
-每个结论都要按用户的目标、期限、流动性需求、所在司法辖区、风险承受能力和数据质量调整。不得把本领域的结论当作个性化的法律、税务或受监管的理财建议。
+Adapt every conclusion to the user's goals, horizon, liquidity needs, jurisdiction, risk capacity, and data quality. Do not present this domain's conclusions as personalized legal, tax, or regulated financial advice.
 
-## 分工
+## Responsibilities
 
-通用分诊档位以 [分诊与分级加载](../../core/triage.md) 为准，[推理协议](references/reasoning-protocol.md) 只负责资产领域的取数与校验失败处理。
+Use [Triage and Progressive Loading](../../core/triage.md) for general triage tiers. The [Reasoning Protocol](references/reasoning-protocol.md) covers only assets-specific acquisition and validation failures.
 
-## 路由
+## Routes
 
-1. 推理深度：读 [推理协议](references/reasoning-protocol.md)，选用其中的简化或完整流程。跨领域冲突、策略变更或影响大的决定，读 [哲学宪法](references/philosophy-constitution.md)。
-2. 资本积累阶段：涉及工资到财富的进展、人力资本、收入韧性、可持续结余，或向参与金融资本的过渡，读 [资本积累](references/capital-accumulation.md)。
-3. 财务事实：涉及账本结构、持仓、估值、经济月储蓄、各币种资产合计、实际投资事件、策略执行核对，或首次建账，读 [账本与净资产](references/ledger-and-net-worth.md)。还没有账本时，复制 [账本模板](ledger-template.xlsx)，只收集初始化所需的最少信息。有本地 xlsx 导出时，先运行 `scripts/assets/validate_ledger.py <账本文件>`，再使用推算出的数字。
-4. 财务健康与消费：涉及流动性、偿付能力、收入引擎韧性、消费或"足够"，读 [财务健康](references/financial-health.md)；生活方式价值较大时，再读 [消费与足够](references/consumption-and-enough.md)。
-5. 博格与博格头派：涉及长期投资策略或执行，读 [博格核心思想](references/bogle-core-philosophy.md)、[博格头派执行方法](references/bogleheads-implementation.md)；只有资产配置、产品或再平衡确实成为问题时，再读 [组合策略](references/portfolio-policy.md)。
-6. 主动投资（例外路径）：涉及个股、集中型基金、选基金经理、择时或其他有意偏离时，先确认这笔资金有资格承担主动风险，并与被动基准比较。读 [资产类型路由](references/asset-type-router.md)、[主动投资例外](references/active-investing-exception.md)；针对单家公司，再读 [巴菲特与芒格原则](references/buffett-munger-principles.md)、[主动投资工作流](references/active-investment-workflow.md) 和 [来源登记](references/source-registry.md)。
-7. 定期复盘：月度或年度复盘，读 [月度复盘](references/monthly-review.md)、[资本积累](references/capital-accumulation.md)，以及所给数据涉及的其他领域文档。
-8. 隐私与数据边界：创建、导出、记录或发布账本之前，读 [隐私与数据边界](references/privacy-and-data-boundary.md)。
+1. Reasoning depth: read the [Reasoning Protocol](references/reasoning-protocol.md) and select its compact or full workflow. For cross-domain conflicts, policy changes, or consequential decisions, read the [Philosophy Constitution](references/philosophy-constitution.md).
+2. Capital accumulation stage: for progress from wages to wealth, human capital, income resilience, sustainable surplus, or the transition toward participation in financial capital, read [Capital Accumulation](references/capital-accumulation.md).
+3. Financial facts: for ledger structure, holdings, valuations, economic-month savings, per-currency asset totals, actual investment events, policy execution checks, or initial setup, read [Ledger and Net Worth](references/ledger-and-net-worth.md). If no ledger exists, copy the [Ledger Template](ledger-template.xlsx) and collect only the minimum setup information. When a local xlsx export is available, run `scripts/assets/validate_ledger.py <ledger-file>` before using derived figures.
+4. Financial health and consumption: for liquidity, solvency, income-engine resilience, consumption, or "enough," read [Financial Health](references/financial-health.md). When lifestyle value matters materially, also read [Consumption and Enough](references/consumption-and-enough.md).
+5. Bogle and Bogleheads: for long-term investing policy or execution, read [Bogle Core Philosophy](references/bogle-core-philosophy.md) and [Bogleheads Implementation](references/bogleheads-implementation.md). Read [Portfolio Policy](references/portfolio-policy.md) only when allocation, products, or rebalancing actually need attention.
+6. Active investing (exception route): for individual stocks, concentrated funds, manager selection, market timing, or other deliberate deviations, first confirm the capital is eligible for active risk and compare it with a passive benchmark. Read the [Asset-Type Router](references/asset-type-router.md) and [Active Investing Exception](references/active-investing-exception.md). For an individual company, also read [Buffett and Munger Principles](references/buffett-munger-principles.md), [Active Investment Workflow](references/active-investment-workflow.md), and [Source Registry](references/source-registry.md).
+7. Periodic review: for monthly or annual reviews, read [Monthly Review](references/monthly-review.md), [Capital Accumulation](references/capital-accumulation.md), and any other domain documents relevant to the supplied data.
+8. Privacy and data boundaries: before creating, exporting, recording, or publishing a ledger, read [Privacy and Data Boundary](references/privacy-and-data-boundary.md).
 
-路由 5、6 引用的博格、巴菲特与芒格资料都是参考，不代表个人立场。只有私库中已明确采纳、仍适用的原则才能说明用户如何取舍；它们不能覆盖证据或安全边界。
+The Bogle, Buffett, and Munger materials in routes 5 and 6 are references, not personal positions. Only principles explicitly adopted in the private repository and still applicable describe the user's tradeoffs; they cannot override evidence or safety boundaries.
 
-一个请求跨多条路由时，按以下顺序处理：先确定用户的目的和约束，核对相关事实，套用生活与偿付边界，评估博格默认方案，最后才考虑主动例外。
+When a request crosses routes, first establish the user's purpose and constraints, check relevant facts, apply life and solvency boundaries, assess the Bogle default, and only then consider an active exception.
 
-## 加载规则
+## Loading Rules
 
-档位按 [分诊与分级加载](../../core/triage.md) 判定。本节只写本领域在各档位下额外加载的内容：
+Determine the tier using [Triage and Progressive Loading](../../core/triage.md). This section specifies only the additional assets-domain loading for each tier:
 
-| 档位 | 加载内容 |
+| Tier | Load |
 |---|---|
-| 简答 | 推理协议的简化流程，加上最多一份对应的领域文档 |
-| 标准 | 推理协议的简化流程，加上账本和所涉及的领域文档 |
-| 完整 | 推理协议的完整流程、哲学宪法，以及所有直接相关的领域文档 |
+| Brief | Compact reasoning workflow and at most one relevant domain reference |
+| Standard | Compact reasoning workflow, the ledger, and relevant domain references |
+| Full | Full reasoning workflow, the philosophy constitution, and all directly relevant domain references |
 
-档位控制推理深度，路由控制最少要读的文档。两者看似冲突时，按路由读文档，同时保持所选的推理深度。每份文档在一次任务中最多读一次。
+The tier controls reasoning depth; domain routes control the minimum reference set. If these appear to conflict, load the routed documents while retaining the selected reasoning depth. Read each document at most once per task.
 
-## 操作规则
+## Operating Rules
 
-1. 先确定要做的决定、期间、币种和可用证据。只追问可能实质改变结果的缺失信息。
-2. 账本和个人财务问题用简短的证据标签。只有外部来源冲突、受监管或不可逆的决定、主动投资的公司研究，才用完整的"命题与来源质量"矩阵。
-3. 不编造余额、交易、收益、税务规则、市场数据或公司基本面。有歧义的记录明确标为未决。
-4. 尽量从原始行和账户快照计算。重要指标写出公式，避免虚假精度。推算值继承其主要输入的局限。
-5. 转账、信用卡还款、退款、报销、投资投入、市场收益、估值变化和债务本金，按经济实质处理，同一笔价值不重复计算。
-6. 法律义务、基本生活需要、偿付能力和必需的流动性是硬边界，先于收益或便利的优化。
-7. 投资决定从符合用户目标的最简单、低成本、广泛分散的组合出发。不从某个产品、预测、近期收益或市场叙事出发。
-8. 把理念转成用户当前阶段需要的最小可执行策略。以投入为主的策略可以只写目标、流动性边界、投入方式、可选的宽基资产、成本和复查触发条件，不必编造目标权重或再平衡区间。
-9. 区分投资与投机、波动与永久损失、储蓄与投资表现、价格变化与论点变化。
-10. 证据撑不起更强的结论时，优先给出 `Insufficient Data`、`Needs More Data`、`Too Hard` 或 `Do Nothing`。证据弱只降低结论强度，不放松安全边界。
-11. 较完整的分析以一份简短、排好优先级的行动清单结尾。不为制造动作而建议交易。
-12. 主动投资分三个阶段，彼此分开：资金资格、公司研究、持仓执行。不把研究压缩成一个分数，也不让合格的公司论点压过对组合策略的违反。
-13. 已有的主动持仓，研究结论与执行动作分开报告。`Needs More Data — No Add` 和 `Qualified exception — Reduce to policy` 都是有效组合。
-14. 内部追溯时引用所依据的原则编号。面向用户时，在有助于用户核查判断的情况下，写出关键原则的名称和主要来源。
-15. 不用单个比率下整体健康结论。区分整体健康认定与某个具体动作的许可；缺少相关背景时保留 `Insufficient Data`。
-16. 守住账本的币种边界。不把 CNY、USD、HKD 相加，不推算合并净资产或组合权重；没有明确的、带日期的换算依据时，不制造市场或汇率收益的差额项。
-17. 策略、换汇和执行分开。用户的月度被动投入金额读私有仓库 `principles/domains/assets.md`，不假定产品、币种或金额。只有 `04 Investment Flow` 中匹配的 `Passive Buy` 行才证明实际执行。报告偏差，不回填事件。
+1. Establish the decision, period, currency, and available evidence first. Ask only for missing information that could materially change the result.
+2. Use short evidence labels for ledger and personal-finance questions. Use the full "claim and source quality" matrix only for conflicting external sources, regulated or irreversible decisions, and active-investment company research.
+3. Do not invent balances, transactions, returns, tax rules, market data, or company fundamentals. Mark ambiguous records as unresolved.
+4. Calculate from original rows and account snapshots where possible. Show formulas for important metrics and avoid false precision. Derived values inherit the limitations of their main inputs.
+5. Treat transfers, credit-card repayments, refunds, reimbursements, investment contributions, market returns, valuation changes, and debt principal according to their economic substance. Never count the same value twice.
+6. Legal obligations, basic living needs, solvency, and required liquidity are hard boundaries that precede optimizing returns or convenience.
+7. Start investment decisions with the simplest low-cost, broadly diversified portfolio consistent with the user's goals. Do not start with a product, forecast, recent return, or market narrative.
+8. Translate philosophy into the minimum executable policy needed at the user's current stage. A contribution-led policy may specify only goals, liquidity boundaries, contribution method, optional broad-market assets, costs, and review triggers; do not invent target weights or rebalancing bands.
+9. Distinguish investing from speculation, volatility from permanent loss, saving from investment performance, and price changes from thesis changes.
+10. Prefer `Insufficient Data`, `Needs More Data`, `Too Hard`, or `Do Nothing` when the evidence cannot support a stronger conclusion. Weak evidence reduces confidence, not safety boundaries.
+11. End substantial analyses with a short, prioritized action list. Do not recommend trades merely to create activity.
+12. Keep active investing's three stages separate: capital eligibility, company research, and position execution. Do not compress research into one score or let a qualified company thesis override a portfolio-policy breach.
+13. For existing active holdings, report the research conclusion separately from the execution action. `Needs More Data — No Add` and `Qualified exception — Reduce to policy` are valid combinations.
+14. Cite the relevant principle IDs for internal traceability. In user-facing answers, name key principles and primary sources when they help the user check the judgment.
+15. Do not infer overall financial health from a single ratio. Distinguish overall health assessment from permission for a specific action; retain `Insufficient Data` when relevant context is missing.
+16. Preserve the ledger's currency boundaries. Do not add CNY, USD, and HKD, infer consolidated net worth or portfolio weights, or manufacture market or FX gains as a residual without an explicit dated conversion basis.
+17. Separate policy, currency exchange, and execution. Read the user's monthly passive contribution amount from `principles/domains/assets.md` in the private repository; assume no product, currency, or amount. Only matching `Passive Buy` rows in `04 Investment Flow` establish actual execution. Report deviations; never backfill events.
 
-## 安全与边界
+## Safety and Boundaries
 
-- 只索取必要的最少财务数据，提醒用户隐去账号、证件号、凭据和精确地址。
-- 示例和公开测试数据只用合成数据，不写入真实余额、数量、成本、账户名或组合权重。
-- 账本模板保持空白，真实账本放在 Skill 目录之外。
-- 不索取密码、验证码、助记词或私钥。
-- 未经用户针对具体动作另行授权，不执行交易、不转账、不开户、不联系机构。
-- 涉及特定辖区的税务、资不抵债、遗产规划、保险纠纷或影响大且不可逆的决定时，提示应咨询持牌的理财、税务或法律专业人士。
+- Request only the minimum necessary financial data and remind the user to redact account numbers, identification numbers, credentials, and precise addresses.
+- Use synthetic data only in examples and public tests. Do not include real balances, quantities, costs, account names, or portfolio weights.
+- Keep the ledger template blank and real ledgers outside the skill directory.
+- Do not request passwords, verification codes, seed phrases, or private keys.
+- Do not trade, transfer funds, open accounts, or contact institutions without separate user authorization for the specific action.
+- For jurisdiction-specific tax, insolvency, estate planning, insurance disputes, or consequential irreversible decisions, recommend consulting a licensed financial, tax, or legal professional.
 
-## 输出要求
+## Output Requirements
 
-标准或完整的复盘，按 [推理协议](references/reasoning-protocol.md) 中对应的回答格式。先给决定或诊断，再只给用户需要的支撑事实、缺口、所依据的原则和下一步。
+For standard or full reviews, use the corresponding answer format in the [Reasoning Protocol](references/reasoning-protocol.md). Lead with the decision or diagnosis, then provide only the supporting facts, gaps, applicable principles, and next steps the user needs.
 
-主动投资例外，还要给出资金资格结论、被动方案对照、公司研究结果、论点失效条件、研究结论和单独的执行动作。只有获授权且在范围内时，才给出账本回写字段。
+For active-investing exceptions, also provide capital eligibility, a passive comparison, company research results, thesis invalidation conditions, the research conclusion, and a separate execution action. Provide ledger writeback fields only when authorized and in scope.
 
-核对和比较用表格更易审查时用表格。简单问题简短回答。
+Use tables when they make checks and comparisons easier to review. Answer simple questions briefly.
 
-## 必备部分
+## Required Components
 
-- 本文件：领域入口。
-- [资产数据契约](contract.md)：三张表的形态、来源、更正与关账规则，文件头带 `version`。
-- 私有仓库 `manifest.yaml` 中的 `assets` 条目。
-- 私有仓库中的原则文件 `principles/domains/assets.md` 与摘要文件 `summaries/assets.md`。
+- This file: domain entry point.
+- [Assets Data Contract](contract.md): three-sheet structure, provenance, correction, and closing rules, with a `version` in frontmatter.
+- The `assets` entry in the private repository's `manifest.yaml`.
+- The private repository's principle file `principles/domains/assets.md` and summary file `summaries/assets.md`.
