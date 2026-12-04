@@ -1,0 +1,7 @@
+interface:
+  display_name: "examined"
+  short_description: "审视原则、现状与决策，把认知变化记录下来。先读本仓库 SKILL.md 了解方法，再读私有仓库 examined-me 的 manifest.yaml 获取已启用领域。"
+  default_prompt: "Read SKILL.md first. If I have provided access to a personal records directory, use its manifest and relevant summaries; otherwise say what is missing and do not infer my personal context. Keep evidence, inferences, values, and recommendations distinct. Propose records of decisions or changes for my confirmation and explicitly report whether they were saved."
+
+policy:
+  allow_implicit_invocation: true

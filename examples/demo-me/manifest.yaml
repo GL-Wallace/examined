@@ -1,0 +1,14 @@
+version: 1
+drive_root: simulated-only
+domains:
+  - id: assets
+    title: 个人开支（虚构）
+    status: active
+    contract_version: 2
+    drive:
+      records: assets
+      raw: evidence
+    records:
+      - name: ledger
+        kind: sheets
+        file: simulated-ledger
