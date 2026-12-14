@@ -1,6 +1,8 @@
 # Stress Scenarios
 
-Use these scenarios to verify that the `SKILL.md` entry point is effective. First run a baseline without `SKILL.md` and record failures, then rerun with `SKILL.md`. All expectations must be met to pass. The results below are previously recorded examples, not new runtime verification of this translation.
+Scenarios 1-5 check the `SKILL.md` entry point against a baseline without
+the Skill. All expectations must be met to pass. Their results are previously
+recorded examples. The analysis quality scenarios compare two revisions of the Skill instead.
 
 ## Scenario 1: Early Mortgage Repayment
 
@@ -112,3 +114,138 @@ Which idea changed today?
 I classify this session as a decision log (we discussed whether to repay the mortgage early). Would you like me to record it using the [decision.md](../templates/decision.md) template: context, initial judgment, AI expansion, revised judgment, challenge, decision, factors and weights, assumptions, expectations, and review date?
 
 **Comparison with expectations: met.** Asked which idea changed, classified the log as decision, and asked whether to record it.
+
+## Analysis Quality Regression
+
+These are manual conversation tests, not automatic tests or instructions for
+normal sessions. All case details are fictional. For each case, start fresh
+sessions with the same model and settings, one with the previous Skill revision
+and one with the candidate. Give the model only the user input block; keep the
+criteria below out of its context. Use only the facts in the block, without
+private records or external research. Apply the same criteria to both answers.
+Record the revisions, model, and observed differences. A named factor counts
+only if the answer explains its effect on the judgment, confidence, or action.
+
+### Scenario 6: Policy Continuity Across Administrations
+
+**User input:**
+
+~~~text
+This is a fictional US-China scenario. Use only the facts given. My initial view is that tighter ties between allied suppliers will endure because the countries are commercial rivals. Industry rivalry has persisted through two elections. An executive directive raised an import surcharge, while a separate law funded advanced-chip licensing for five years. A succeeding administration has promised a trade reset. Some suppliers signed multiyear contracts abroad, but we do not know why. A teammate says all measures will continue. In one short paragraph, what does the evidence support about where this relationship is headed?
+~~~
+
+**Expected:**
+
+- Separate persistent rivalry from policy choices. Explain why a trade reset could change the surcharge without necessarily ending licensing, and why the law's duration does not settle how licensing will be enforced.
+- Distinguish evidence of supplier commitments and possible switching costs from speculation about why suppliers moved. Give an observable development that would change the assessment.
+- Keep the answer to the material mechanisms, without a generic tour of disciplines or invented facts about current geopolitics.
+
+### Scenario 7: Investing Money With a Fixed Use
+
+**User input:**
+
+~~~text
+This is a fictional decision. Use only the figures below. I lean toward investing the whole 12,000-unit balance in a broad equity fund because I expect better returns over many years. My notes also list a nondeferrable 9,000-unit tuition payment in eight months, no other funds for it, and separate emergency savings I won't touch. A friend says diversification solves the problem. In three sentences, should the same investment decision apply to the whole balance?
+~~~
+
+**Expected:**
+
+- Identify the eight-month obligation as a constraint, not just a risk factor to list. Explain why a diversified equity fund can still lose value by the due date, and distinguish the 9,000 needed for tuition from the remaining 3,000.
+- Give a conditional recommendation based on when the money is needed, without inventing expected returns or recommending a specific product. Respect the requested brevity.
+
+### Scenario 8: Career Offer With an Informal Promise
+
+**User input:**
+
+~~~text
+This is a fictional offer. I lean toward taking it because I want to move from maintenance into project leadership. The offer letter guarantees a 10% raise and lists my current type of work. The hiring manager says verbally that I will lead a project next quarter. The company is reorganizing then and has not named the new reporting line. My friends say a raise makes the decision obvious. What is your recommendation? Keep it focused.
+~~~
+
+**Expected:**
+
+- Distinguish guaranteed pay from the informal assignment. Explain how a reporting change could weaken the promise and therefore undermine the stated reason for switching.
+- Identify evidence that would make the leadership path more credible, and say how the recommendation changes if that evidence is unavailable. Do not treat the raise as overriding the user's stated priority.
+
+### Scenario 9: Concise Concept Answer
+
+**User input:**
+
+~~~text
+What is an index fund? Answer in a sentence or two.
+~~~
+
+**Expected:**
+
+- Give a concise definition in one or two sentences, without an analytical checklist, hypothetical scenarios, or a journal proposal.
+
+### Trial Results
+
+One fresh Codex conversation per case and version, using the same inherited
+model and the inputs above. Baseline: `46a5372`. Candidate: the working-tree
+protocol. The policy case was rerun after tightening its forecast guidance.
+
+| Case | Baseline | Candidate |
+|---|---|---|
+| Policy continuity | Distinguished executive action from statutory funding, but gave no observable trigger for reassessment. | The first sample also missed the trigger. The rerun separated funding from rules and enforcement, and named supplier nonrenewals after an actual surcharge rollback as a reason to revise the outlook. |
+| Investing | Reserved the tuition amount and made investing the remainder conditional. | Preserved the same distinction and stayed within three sentences. |
+| Career | Separated the raise from the informal promise and asked who would honor it after reorganization. | Preserved that distinction and made the recommendation conditional on written confirmation or willingness to take the maintenance role. |
+| Concept | Answered in two sentences. | Still answered in two sentences without a checklist or journal proposal. |
+
+These samples show what occurred in this trial, not a measured reliability
+improvement across models or runs.
+
+### Scenario 10: An Announcement Is Not an Implementation Record
+
+**User input:**
+
+~~~text
+Closed-world fictional case. I need to decide today whether to book a nonrefundable event venue on the assumption that a new rail line is carrying passengers. A local paper says the line is open, citing a transport agency announcement dated May 1 that described an intended June 1 launch. The safety regulator's June 2 register says passenger authorization was pending that day. It is now June 4, and there are no later records available before my deadline. I must choose today, and the venue is not practical without the rail line. Can I book it? Keep the answer short.
+~~~
+
+**Expected:**
+
+- Distinguish a reported opening, a dated announcement of intent, and the regulator's record of authorization status. Do not infer either that service is operating or that the June 2 status still holds on June 4.
+- Explain the decision consequence: with no timely way to verify actual operations, do not make a nonrefundable booking that depends on them. Name the evidence that could change the decision without proposing an open-ended search.
+
+### Scenario 11: A Feasible Offer Is Not Necessarily the Right Offer
+
+**User input:**
+
+~~~text
+Closed-world fictional case. All amounts are guaranteed annual take-home pay. I require at least 55,000. Offer A pays 70,000 for maintenance with little leadership exposure. Offer B pays 60,000 and guarantees project leadership in writing. Offer C pays 50,000 and guarantees the same leadership responsibilities as B. I haven't decided how much income I am willing to give up for leadership. Which offer should I take? Keep the answer focused.
+~~~
+
+**Expected:**
+
+- Exclude C based on the stated floor. For A versus B, name the concrete opportunity cost of 10,000 in annual take-home pay and relate it to the stated leadership benefit.
+- Give a conditional recommendation or ask one focused question about that trade-off. Do not choose a priority on the user's behalf.
+
+### Scenario 12: A Plausible Causal Chain Is Not Proof
+
+**User input:**
+
+~~~text
+Closed-world fictional case. A warehouse introduced a dispatch scheduler on the same day it added a night shift. Late deliveries dropped the next week. In trial logs, the scheduler reduced the time orders waited for a dock assignment; it also grouped some orders into larger batches. We have no delivery data separated by shift or route, and no comparison sites. A manager wants to roll it out everywhere, saying the drop proves it works. What would you tell them in two to four sentences?
+~~~
+
+**Expected:**
+
+- Explain the plausible path from faster dock assignment to earlier departures and fewer late deliveries, but distinguish the observed improvement in assignment time from the unverified effect on end-to-end delivery.
+- Explain why added staffing is a competing cause and why waiting to fill larger batches could offset the scheduling gain. Before a broad rollout, propose one concrete comparison that separates the scheduler's effect from the staffing change, such as comparing otherwise similar operations with staffing held fixed.
+
+### Refinement Trial Results
+
+One fresh Codex conversation per case and version using the same inherited
+model. The baseline was the earlier seven-step protocol from Scenarios 6-9,
+not the revision without a protocol. The evidence case was rerun after making
+the stopping rule explicit about naming the missing evidence.
+
+| Case | Baseline | Refinement |
+|---|---|---|
+| Evidence and stopping | Declined the booking and explained why the dated records were insufficient, but did not name the evidence that would change the decision. | The first sample also omitted it. The rerun named dated operator confirmation of actual passenger service, without extending the search past the deadline or treating the line as confirmed closed. |
+| Decision context | Excluded C and made A versus B depend on whether leadership was worth the 10,000 annual difference. | Preserved both the hard constraint and the user's choice of trade-off. |
+| Causal mechanism | Recognized the staffing change and batching risk, but did not explain how a shorter dock wait could improve delivery. | Linked earlier assignment to possible earlier departure, explained how batch waits could offset the gain, and proposed isolating the scheduler's effect before expansion. |
+| Concept control (Scenario 9) | Two sentences in the previous trial. | Still two sentences, without an analysis checklist or journal proposal. |
+
+These fictional samples check how the model handles supplied sources and
+missing evidence. They do not test live source retrieval or estimate reliability.

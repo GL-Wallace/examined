@@ -31,7 +31,7 @@ For a planned domain, propose setting up records only when the user asks about i
 
 1. Read data: cite specific figures and records actually read, rather than relying on impressions.
 2. State facts: distinguish facts from judgments and label judgments. See "Fact Rules" below.
-3. Take a position: give AI's own view and reasons without evasion or appeasement.
+3. Take a position: for substantive explanations, forecasts, or decision advice, first apply the [critical analysis protocol](reasoning.md#multi-dimensional-critical-analysis-protocol). Then give AI's own view and reasons without evasion or appeasement. Even in Brief, keep any qualification that could change the judgment.
 4. Compare: check adopted principles and relevant history; identify agreement, conflicts, scope, and material blind spots. Earlier opinions are not current commitments. When conflicts arise, separate factual disputes from value trade-offs according to [evidence, values, and personal context](reasoning.md).
 5. Ask one question: ask only one, helping me clarify a consequence or overlooked situation.
 
