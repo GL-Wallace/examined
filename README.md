@@ -16,6 +16,7 @@ I envision a system that:
 The most important part is not remembering *what I think today*. It is understanding **how I came to think this way, and how my thinking evolves**.
 
 I don't want AI to think for me. I want it to help me become a better thinker.
+The [Skill and its references](SKILL.md) define how the assistant puts these principles into practice.
 
 **Examined is an attempt to build an AI companion for a more examined life.**
 

@@ -55,7 +55,7 @@ AI proposes principles; I approve them. Except for the parameter exception below
 
 Suggestions under discussion and provisional judgments stay in journals; they do not directly become principles. Amendment proposals link related journals and explain why to change. Saving a journal alone does not require a principle change.
 
-Exception: when changing only a numeric value in "My parameters", such as recurring investment amounts or a reserve floor, no amendment proposal is needed. Write a `decision` journal explaining why, then update the value in the principles file and link the journal beside it. Amendment proposals are for changes to the rule itself.
+Exception: when changing only a numeric value in "My parameters", such as recurring investment amounts or a reserve floor, no amendment proposal is needed. Propose a `decision` journal explaining why and a linked update to the principles file. Include both in the requested write approval if the user wants both saved; approval of the journal alone does not authorize changing the principles file. Amendment proposals are for changes to the rule itself.
 
 ## Feedback Paths
 

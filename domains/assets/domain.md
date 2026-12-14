@@ -27,7 +27,7 @@ Use [Triage and Progressive Loading](../../core/triage.md) for general triage ti
 
 1. Reasoning depth: read the [Reasoning Protocol](references/reasoning-protocol.md) and select its compact or full workflow. For cross-domain conflicts, policy changes, or consequential decisions, read the [Philosophy Constitution](references/philosophy-constitution.md).
 2. Capital accumulation stage: for progress from wages to wealth, human capital, income resilience, sustainable surplus, or the transition toward participation in financial capital, read [Capital Accumulation](references/capital-accumulation.md).
-3. Financial facts: for ledger structure, holdings, valuations, economic-month savings, per-currency asset totals, actual investment events, policy execution checks, or initial setup, read [Ledger and Net Worth](references/ledger-and-net-worth.md). If no ledger exists, copy the [Ledger Template](ledger-template.xlsx) and collect only the minimum setup information. When a local xlsx export is available, run `scripts/assets/validate_ledger.py <ledger-file>` before using derived figures.
+3. Financial facts: for ledger structure, holdings, valuations, economic-month savings, per-currency asset totals, actual investment events, policy execution checks, or initial setup, read [Ledger and Net Worth](references/ledger-and-net-worth.md). A general question about ledger structure needs no personal ledger or setup. If the user wants a ledger created, propose copying the [Ledger Template](ledger-template.xlsx) to a private destination and follow the [writing rules](../../SKILL.md#writing). When using derived figures from an authorized local xlsx export, validate it with `scripts/assets/validate_ledger.py <ledger-file>`.
 4. Financial health and consumption: for liquidity, solvency, income-engine resilience, consumption, or "enough," read [Financial Health](references/financial-health.md). When lifestyle value matters materially, also read [Consumption and Enough](references/consumption-and-enough.md).
 5. Bogle and Bogleheads: for long-term investing policy or execution, read [Bogle Core Philosophy](references/bogle-core-philosophy.md) and [Bogleheads Implementation](references/bogleheads-implementation.md). Read [Portfolio Policy](references/portfolio-policy.md) only when allocation, products, or rebalancing actually need attention.
 6. Active investing (exception route): for individual stocks, concentrated funds, manager selection, market timing, or other deliberate deviations, first confirm the capital is eligible for active risk and compare it with a passive benchmark. Read the [Asset-Type Router](references/asset-type-router.md) and [Active Investing Exception](references/active-investing-exception.md). For an individual company, also read [Buffett and Munger Principles](references/buffett-munger-principles.md), [Active Investment Workflow](references/active-investment-workflow.md), and [Source Registry](references/source-registry.md).
@@ -45,10 +45,10 @@ Determine the tier using [Triage and Progressive Loading](../../core/triage.md).
 | Tier | Load |
 |---|---|
 | Brief | Compact reasoning workflow and at most one relevant domain reference |
-| Standard | Compact reasoning workflow, the ledger, and relevant domain references |
+| Standard | Compact reasoning workflow and relevant domain references |
 | Full | Full reasoning workflow, the philosophy constitution, and all directly relevant domain references |
 
-The tier controls reasoning depth; domain routes control the minimum reference set. If these appear to conflict, load the routed documents while retaining the selected reasoning depth. Read each document at most once per task.
+The tier controls reasoning depth; domain routes control the minimum reference set for public guidance only. For any private ledger or other personal file, apply the [personal context rule](../../SKILL.md#personal-context) first and read only what is material and authorized. Read each document at most once per task.
 
 ## Operating Rules
 
@@ -68,7 +68,7 @@ The tier controls reasoning depth; domain routes control the minimum reference s
 14. Cite the relevant principle IDs for internal traceability. In user-facing answers, name key principles and primary sources when they help the user check the judgment.
 15. Do not infer overall financial health from a single ratio. Distinguish overall health assessment from permission for a specific action; retain `Insufficient Data` when relevant context is missing.
 16. Preserve the ledger's currency boundaries. Do not add CNY, USD, and HKD, infer consolidated net worth or portfolio weights, or manufacture market or FX gains as a residual without an explicit dated conversion basis.
-17. Separate policy, currency exchange, and execution. Read the user's monthly passive contribution amount from `principles/domains/assets.md` in the private repository; assume no product, currency, or amount. Only matching `Passive Buy` rows in `04 Investment Flow` establish actual execution. Report deviations; never backfill events.
+17. Separate policy, currency exchange, and execution. When checking the user's contributions requires their monthly target, read it from the authorized `principles/domains/assets.md` or ask if unavailable; assume no product, currency, or amount. Only matching `Passive Buy` rows in `04 Investment Flow` establish actual execution. Report deviations; never backfill events.
 
 ## Safety and Boundaries
 

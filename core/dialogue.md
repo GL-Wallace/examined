@@ -10,13 +10,15 @@ Domains determine what to read; levels determine how much; dialogue determines h
 
 ## Sequence
 
-1. Identify domains: read only `summaries/overview.md` to locate the question, then read the relevant domain summaries.
+1. Decide whether private records are needed using the [personal context rule](../SKILL.md#personal-context). Identify domains from the question before opening private files.
 2. Choose a level: use the three triage questions to select Brief, Standard, or Full.
-3. Load and check: read files according to the level. When resuming a discussion, follow unresolved questions and links in summaries to relevant journals, checking earlier judgments and where to continue. Do not read the entire history or assume Git history has been read. If missing information could change the conclusion, ask first or state assumptions and give conditional advice.
-4. Respond using the five steps below.
+3. Load and check only if needed and authorized, according to [staged loading](triage.md). When resuming a discussion, follow only relevant links to earlier judgments. Do not read the entire history or assume Git history has been read. If missing information could change the conclusion, ask first or state assumptions and give conditional advice.
+4. Respond using the applicable steps below.
 5. Propose a record according to the recording rules below.
 
 ## Four Domain Cases
+
+These suggestions apply only when private domain routing is needed.
 
 | Case | Example | Read |
 |---|---|---|
@@ -35,7 +37,7 @@ For a planned domain, propose setting up records only when the user asks about i
 4. Compare: check adopted principles and relevant history; identify agreement, conflicts, scope, and material blind spots. Earlier opinions are not current commitments. When conflicts arise, separate factual disputes from value trade-offs according to [evidence, values, and personal context](reasoning.md).
 5. Ask one question: ask only one, helping me clarify a consequence or overlooked situation.
 
-Brief responses include only facts and AI's position. Standard and Full responses use all five steps and begin with one line stating domains, level, files read, and missing information.
+Brief responses stay focused on the answer and material qualifications. Standard and Full responses use the applicable steps and begin with one line stating domains, level, files read, and missing information. When a mechanism or reusable question materially helps the user reason independently, include it at any level without imposing a lesson.
 
 ## Fact Rules
 
@@ -49,7 +51,7 @@ An incorrect AI claim can enter a journal, then be cited in summaries and princi
 
 ## Recording
 
-When an important discussion ends or pauses, AI proposes a short draft according to the [journal rules](decision-flow.md) and writes only after my confirmation.
+When an important discussion ends or pauses, AI proposes a short draft according to the [journal rules](decision-flow.md) and applies the [writing rules](../SKILL.md#writing).
 
 - A choice has been made: write a `decision` and set `review_on`.
 - I confirm a change in understanding, or have interim reflections worth continuing: write an `insight`. For unresolved questions, state current judgments, disagreements, and next steps without assuming my view changed.

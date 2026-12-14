@@ -75,6 +75,8 @@ The ledger is not a transaction-by-transaction bank statement. `02 Balance Sheet
 
 ## Monthly Closing
 
+Follow the [monthly closing approval rules](../../core/data-model.md#monthly-closing) before changing the ledger or any private files.
+
 Close the assets domain in this order:
 
 1. Sort `_inbox/`; rename assets-domain originals and move them to `_raw/assets/`.

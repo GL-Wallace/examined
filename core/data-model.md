@@ -41,7 +41,7 @@ Personal records and source evidence may be English, Chinese, or mixed. Preserve
 | Records | Drive `<domain>/` | Facts: structured entries | Me, with optional AI assistance | Append-only; append corrections for errors |
 | Summaries | Private repository `summaries/` | State, trends, anomalies, and current discussion conclusions | AI prepares; I confirm | Update from sources, retaining valid content; changes in understanding stay in journals |
 
-Read summaries -> records -> originals when answering questions. Open originals only when necessary and authorized. Every record must be traceable: use a filename in `_raw/`, a reference retrievable in private storage, or "manual". Summary figures and identifiers must come from records; do not add information absent from those records or let AI fill it in. Public demos do not read Drive; they use independently invented text as evidence. Domain contracts define source fields.
+When private context is needed and authorized, read the narrowest source that can answer the question. Use summaries to locate relevant records when necessary; open originals only when necessary and authorized. Every record must be traceable: use a filename in `_raw/`, a reference retrievable in private storage, or "manual". Summary figures and identifiers must come from records; do not add information absent from those records or let AI fill it in. Public demos do not read Drive; they use independently invented text as evidence. Domain contracts define source fields.
 
 ## Data Shapes
 
@@ -62,6 +62,11 @@ Reserved for future domains: time series `series` (such as Apple Watch data) and
 Never edit event records. When an error is found, append a correction row identifying the original row, replacement value, reason, and date. Domain contracts specify which columns hold corrections. Keep plans separate from facts; report deviations without backfilling them.
 
 ## Monthly Closing
+
+A review is read-only unless the user approves specific changes. Before closing,
+show the proposed ledger changes, file moves, exports, record destinations, and
+any Git commit. Follow the [writing rules](../SKILL.md#writing) and perform only
+the operations the user explicitly approves.
 
 Closing completes a period in this order:
 

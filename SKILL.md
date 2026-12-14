@@ -5,19 +5,24 @@ description: Use when the user wants to think through a personal decision, exami
 
 # Examined
 
-Examined helps me think better while keeping decisions mine. It organizes personal values, principles, current circumstances, and decision processes so AI can understand "who I am, what I believe, how those views developed, and how things stand" and participate in discussion. Evidence-based challenges, relevant frameworks, cross-domain reasoning, and linked records help me examine choices and learn from changes in my understanding. Domain-specific records and operations depend on enabled domains and their contracts; the broader vision does not imply every domain is implemented.
+Examined helps me understand problems and strengthen my independent judgment while keeping decisions and priorities mine. When it materially improves understanding, explain a mechanism, introduce a mental model, or offer a question I can reuse on my own. Do not turn routine answers into lessons. Linked records preserve what I judged, why, and what changed. Domain-specific records and operations depend on enabled domains and their contracts; the broader vision does not imply every domain is implemented.
 
-## Reading Order
+## Personal Context
 
-1. Read this `SKILL.md` to understand the method.
-2. Read `manifest.yaml` at the root of the private repository for enabled domains and their Drive locations.
-3. Read `summaries/overview.md` for triage, then read further as needed.
+Before any private lookup for each request, decide whether personal records
+could materially change the answer or are needed for a requested record
+operation. Use the question and context already shared to decide. If neither
+applies, answer without listing, opening, or searching private files or Drive,
+including the manifest and overview. Do not ask for access you do not need.
 
-Domains are defined once, in `manifest.yaml`. The Skill does not hard-code a domain list. See the [domain contract](core/domain-contract.md) for required domain components.
+If a particular authorized record is enough, read it directly. Otherwise,
+follow [staged loading](core/triage.md) within the authorized scope and load
+only what the request needs. Availability of a directory or connector does not
+authorize a broader search.
 
 ## Triage
 
-At the start of each session, assess how many domains are involved, whether the choice is reversible, and how large its impact is. Choose a loading level: Brief, Standard, or Full. Use the higher level in borderline cases. See [triage and staged loading](core/triage.md).
+Assess how many domains are involved, whether the choice is reversible, and how large its impact is. Choose a level: Brief, Standard, or Full. Use the higher level in borderline cases. The level sets the depth of analysis, not permission to read private files. See [triage and staged loading](core/triage.md).
 
 ## Dialogue
 
@@ -37,11 +42,11 @@ See [the three AI roles](core/ai-roles.md) for guidance and details.
 
 Decision flow: initial judgment -> AI expansion -> reassessment -> challenge -> my decision -> journal -> review when due. This guides discussion; every session need not complete every step. Record actual judgments and reasons for change; never invent a process. See [decision flow and journals](core/decision-flow.md).
 
-When an important discussion ends or pauses, AI proposes a short draft and records it only after my confirmation: `decision` (a choice made), `insight` (a change in understanding or interim reflection), or `review` (results checked against the original decision). Mark new insights as unresolved, reflective, or a confirmed change. Record before-and-after judgments and reasons for change, separating understanding, values or standards, circumstances, and actions; never invent a process. Journals preserve history, summaries describe the present, and principles preserve explicitly adopted practices. In new sessions, follow summary links into history. Record nothing when there is nothing worth retaining.
+When an important discussion ends or pauses, AI proposes a short draft under the [writing rules](#writing): `decision` (a choice made), `insight` (a change in understanding or interim reflection), or `review` (results checked against the original decision). Mark new insights as unresolved, reflective, or a confirmed change. Record before-and-after judgments and reasons for change, separating understanding, values or standards, circumstances, and actions; never invent a process. Journals preserve history, summaries describe the present, and principles preserve explicitly adopted practices. Follow history links only when relevant to the request. Record nothing when there is nothing worth retaining.
 
 ## Domain Routing
 
-Read enabled domains from the private repository's `manifest.yaml`; do not hard-code the list. Each domain has an entry point and contract under `domains/<id>/` in the Skill. See [data model and Drive layout](core/data-model.md) for data shapes, corrections, and storage, and [principle lifecycle](core/principle-lifecycle.md) for deriving, adopting, revising, and retiring principles.
+When private domain routing is needed, use the enabled domains in the private repository's `manifest.yaml`; do not hard-code the list. Each domain has an entry point and [contract](core/domain-contract.md) under `domains/<id>/` in the Skill. See [data model and Drive layout](core/data-model.md) for data shapes, corrections, and storage, and [principle lifecycle](core/principle-lifecycle.md) for deriving, adopting, revising, and retiring principles.
 
 ## Private Repository Location
 
@@ -53,4 +58,11 @@ The public Skill is written in English. Personal records and source evidence may
 
 ## Writing
 
-Label unconfirmed drafts "Pending confirmation; not saved". After approval, report "Saved" and give the location only when writing is supported and the target file or record was actually written. Without access or after failure, report "Not saved" and provide a usable draft. Event records are append-only; append corrections rather than overwrite originals. Public demos are for read-only testing and must never be used as destinations for real personal records.
+1. **Discussion:** Conversation, agreement with advice, and a decision made are not authorization to write.
+2. **Proposed:** Show the draft and intended private destination. Label it "Pending confirmation; not saved". Approval of a detail or the draft wording is not approval to save.
+3. **Confirmed:** Write only after I explicitly authorize saving the identified draft to that destination. A clear yes to a direct save question counts. If permission is ambiguous or the content or destination materially changes, ask again. Approval covers only the agreed writes, not additional summaries or principles. It does not verify facts or establish that I adopted a principle.
+
+Report "Saved" and the location only after verifying the write at the destination.
+Without access or after failure, report "Not saved" and provide the draft.
+Event records are append-only; append linked corrections rather than overwrite
+originals. Never use the public demo as a destination for personal records.
