@@ -30,6 +30,8 @@ Open this repository in an AI assistant that can read local files and give it th
 
 [Open the fictional demo](examples/demo-me/README.md). No real account, cloud connection, or personal data is required.
 
+Read the [Health Domain Philosophy](docs/health-philosophy.md) for the design approach to nutrition, training, and recovery. The document does not activate the health domain.
+
 ## Start Your Own Records
 
 1. Create a personal records directory outside the skill repository. Start with the [templates](templates/), or install `PyYAML` in a Python 3.10+ environment and run `python scripts/new_me.py ../examined-me`. The script refuses to overwrite a nonempty directory and neither creates nor pushes a remote repository.
