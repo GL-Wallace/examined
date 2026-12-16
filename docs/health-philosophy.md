@@ -26,6 +26,8 @@ removed to make room for another, name which priority loses training volume.
 Keeping the total number of sets unchanged does not preserve the work for
 each muscle group.
 
+The detailed public workflow is in the [training programming reference](../domains/health/references/training-programming.md). It uses a weekly compass, time budgets, recent completed sessions, RPE/RIR where useful, conditional progression, and cycle reviews rather than a universal percentage or rigid calendar.
+
 ## Adherence: Design for Real Life
 
 Treat time, equipment, food access, preferences, and the effort of tracking
